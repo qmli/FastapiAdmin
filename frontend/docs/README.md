@@ -1,6 +1,6 @@
-# FastapiAdmin 文档工程
+# OrientaisapiAdmin 文档工程
 
-FastapiAdmin 官网文档工程，基于 [VitePress](https://vitepress.dev/) 构建。
+OrientaisapiAdmin 官网文档工程，基于 [VitePress](https://vitepress.dev/) 构建。
 
 > **与仓库根文档的关系**：项目总览、一键前后端启动、演示账号、Docker 部署等请以 [根目录 README.md](../../README.md) 为准；**本文档**侧重 `frontend/docs/` 文档工程的开发与维护。
 
@@ -22,7 +22,7 @@ frontend/docs/
 │   ├── guide/               # 指南
 │   │   ├── overview.md      # 项目概述
 │   │   ├── start.md         # 快速开始
-│   │   ├── why.md           # 为什么选择 FastapiAdmin
+│   │   ├── why.md           # 为什么选择 OrientaisapiAdmin
 │   │   ├── frontend.md      # 前端开发
 │   │   ├── backend.md       # 后端开发
 │   │   ├── guidelines.md    # 开发规范
@@ -53,7 +53,7 @@ pnpm run build        # 构建文档工程
 
 ## 在线文档
 
-- 🌐 [https://service.fastapiadmin.com/](https://service.fastapiadmin.com/)
+- 🌐 [https://service.OrientaisapiAdmin.com/](https://service.OrientaisapiAdmin.com/)
 
 ## 文档编写规范
 

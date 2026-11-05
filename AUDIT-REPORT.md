@@ -1,7 +1,7 @@
-# FastapiAdmin 全栈审计总报告
+# OrientaisapiAdmin 全栈审计总报告
 
 > 生成时间：2026-10-04
-> 审计范围：后端（FastAPI）、Web 管理后台（Vue3）、移动端（uniapp）、部署编排（Docker/Nginx）、需求覆盖、测试与可验证性、交互与视觉一致性
+> 审计范围：后端（Orientaisapi）、Web 管理后台（Vue3）、移动端（uniapp）、部署编排（Docker/Nginx）、需求覆盖、测试与可验证性、交互与视觉一致性
 > 参与：7 名审计成员并行执行 + 队长线上实测复核
 > 方法：只读审查 + 真实命令执行（命令与退出码均记录在各分报告）；线上结论均由对生产环境的实测得出
 
@@ -172,7 +172,7 @@
 | 前端 | 5 条 P0（生产构建开关、令牌刷新、上传路径、WS/开发地址） | type-check×2、build:prod、build:h5 均 exit 0；产物第一方 console 0 命中；H5 内 localhost:5180 0 命中 |
 | 后端 | 业务异常按语义返回（客户端 4xx / 内部故障 500）；调度器 exec 默认关闭；代码生成按上下文转义 | ruff 全过、pytest 47 passed；AST 级对抗载荷无法注入；线上验证码过期由 500 变 400 |
 | 后端（复核未通过 → t14 pass） | 代码生成注入面曾**未真正关闭**：`column_type` 未安全化即进入代码位置 `mapped_column({{ sqlalchemy_type }})` | 独立复核 t12 = needs_revision；队长复现载荷原样拼入 → t13 整改（类型白名单 + 结构闸门）、t14 复审 **pass** |
-| 后端（错误码收敛） | 单一事实来源：删除全部显式 `status_code`（含构造器参数），HTTP 语义只由 `RET.code → fastapi.status` 映射决定；`_DEFAULT_BUSINESS_STATUS` 降为未登记码安全网 | 业务代码中 `CustomException` 带 status_code = 0；AST 护栏（注入违规即失败）；语义探针 400/401/403/404/500 全对 |
+| 后端（错误码收敛） | 单一事实来源：删除全部显式 `status_code`（含构造器参数），HTTP 语义只由 `RET.code → Orientaisapi.status` 映射决定；`_DEFAULT_BUSINESS_STATUS` 降为未登记码安全网 | 业务代码中 `CustomException` 带 status_code = 0；AST 护栏（注入违规即失败）；语义探针 400/401/403/404/500 全对 |
 | 后端（异常写法统一） | 删除 `CustomException.internal` 与 132 处包装：意外异常交全局处理器（5xx + 通用文案 + 日志），需运维上下文处 `logger.exception(...) + raise`；6 处 4xx→5xx 反转点补 `except CustomException: raise` | `grep CustomException.internal` = 0；构造器传 status_code 抛 TypeError；AST 审计残留 0；97 用例通过；线上验证码过期仍 400 且保留业务文案 |
 | 后端（全局兜底修正） | SQLAlchemyError 非完整性错误由 400 改为 503（连接）/500（其它），文案不再拼 `exc_type` | 读码 + 探针实测 409/503/503/500/500 |
 | 前端（错误文案） | 错误提示改为「后端 msg 优先 → 业务码兜底 → 状态码兜底 → 通用」，去掉按 code 白名单取文案的耦合（含 Blob 下载分支；401 排除在解析外以不影响静默续期） | type-check exit 0；vitest 41 用例（含 500+4500 与 404+404 文案断言）；成功下载分支零改动 |
@@ -196,7 +196,7 @@
 | 仍可能外泄的出口 | `ValueError` 全局处理器返回 `msg=str(exc)`；建议改为通用文案 + 日志，或让我们的校验统一抛 `CustomException` |
 | 静默吞异常（既有） | 48 处「记录日志但不 raise」的 best-effort 处理器（redis_crud、ap_scheduler、middlewares、discover 等），属审计「静默吞异常」主线，建议单独排一轮 |
 | 仓库密钥防回归（已落地） | 新增 `.github/workflows/secrets.yml`：gitleaks **8.30.1**（固定版本 + sha256 校验）只扫描**本次变更范围**（push 用 `before..sha`，PR 用 base..head，新分支退化为 `-1`），拦住**新增**密钥；`.gitignore` 增加数据库导出规则 `backend/*.sql`、`backend/sql/**/*.sql`、`*.dump` | 本地红绿验证：干净提交 `no leaks found`（exit 0）；临时插入 `ghp_` 令牌 → 命中 `github-pat`（exit 1）；`before` 全 0 的退化分支同样正常；YAML 解析通过 |
-| 历史密钥清单（gitleaks 全历史扫描） | 命中 **138 处 / 15 个提交**：`jwt` 97、`generic-api-key` 38、`private-key` 2、`curl-auth-header` 1；集中在本轮之前就已从 HEAD 删除的 `backend/sql/**/*.sql`(76+7+36) 与 `fastapi_vue3_admin.json`、旧 `backend/env/.env.dev/.env.prod`、旧 `docker/nginx/ssl/server.key` | **当前 HEAD 无真实密钥**：这些文件均已不在 HEAD（仅存在于历史）。`backend/audit-security.md:242` 的命中经核实为**误报**（长标识符，非密钥）。因历史未清洗，CI 不做全历史扫描（否则必然红） |
+| 历史密钥清单（gitleaks 全历史扫描） | 命中 **138 处 / 15 个提交**：`jwt` 97、`generic-api-key` 38、`private-key` 2、`curl-auth-header` 1；集中在本轮之前就已从 HEAD 删除的 `backend/sql/**/*.sql`(76+7+36) 与 `Orientaisapi_vue3_admin.json`、旧 `backend/env/.env.dev/.env.prod`、旧 `docker/nginx/ssl/server.key` | **当前 HEAD 无真实密钥**：这些文件均已不在 HEAD（仅存在于历史）。`backend/audit-security.md:242` 的命中经核实为**误报**（长标识符，非密钥）。因历史未清洗，CI 不做全历史扫描（否则必然红） |
 
 ### 9.3 本轮产生的回滚资产
 

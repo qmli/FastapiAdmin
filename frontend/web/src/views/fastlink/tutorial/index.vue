@@ -1,4 +1,4 @@
-<!-- 操作手册：视频演示 + 全功能验收正文 -->
+<!-- 操作手册：功能验收正文与组件展示 -->
 <template>
   <div class="page-content manual-page">
     <div class="manual-page__inner mx-auto max-w-300 px-4 pb-8">
@@ -10,27 +10,8 @@
         {{ t("manualPage.intro") }}
       </p>
 
-      <!-- Tab 切换：视频 / 手册 -->
+      <!-- Tab 切换：手册 / 组件 -->
       <ElTabs v-model="activeTab" class="manual-page__tabs">
-        <!-- 视频演示 Tab -->
-        <ElTabPane :label="t('manualPage.videoTab')" name="video">
-          <div class="fa-card-sm mt-2 p-5">
-            <p class="mb-4 text-sm text-g-600 dark:text-g-400">
-              {{ t("manualPage.videoHint") }}
-            </p>
-            <div class="manual-page__player max-w-full">
-              <FaVideoPlayer
-                :player-id="PLAYER_ID"
-                :video-url="videoUrl"
-                :poster-url="posterUrl"
-                :autoplay="false"
-                :volume="1"
-                :playback-rates="[0.5, 1, 1.5, 2]"
-              />
-            </div>
-          </div>
-        </ElTabPane>
-
         <!-- 功能验收手册 Tab -->
         <ElTabPane :label="t('manualPage.manualTab')" name="manual">
           <p class="mb-3 mt-2 text-sm text-g-600 dark:text-g-400">
@@ -273,10 +254,6 @@
                               ·
                               <ElLink href="#page-db-map" type="primary" underline="never">
                                 地图
-                              </ElLink>
-                              ·
-                              <ElLink href="#page-db-pricing" type="primary" underline="never">
-                                定价
                               </ElLink>
                               ·
                               <ElLink href="#page-db-article" type="primary" underline="never">
@@ -1056,7 +1033,6 @@
 <script setup lang="ts">
 import { Search } from "@element-plus/icons-vue";
 import { computed, ref } from "vue";
-import lockImg from "@imgs/lock/bg_dark.webp";
 import { MANUAL_MODULES_AFTER_SYSTEM, MANUAL_SYSTEM_TAIL_PAGES } from "./manualSections";
 import { manualModuleMatchesQuery, manualPageMatchesQuery } from "./manualTocSearch";
 import DOMPurify from "dompurify";
@@ -1156,7 +1132,6 @@ const MANUAL_TOC: ManualModule[] = [
       { anchor: "page-db-analysis", title: "分析页" },
       { anchor: "page-db-ecommerce", title: "电子商务" },
       { anchor: "page-db-map", title: "地图" },
-      { anchor: "page-db-pricing", title: "定价" },
       { anchor: "page-db-article", title: "文章管理" },
       { anchor: "page-db-tutorial", title: "教程" },
     ],
@@ -1199,22 +1174,9 @@ const MANUAL_TOC: ManualModule[] = [
   },
 ];
 
-/** 视频资源配置 */
-const VIDEO_CONFIG = {
-  /** 默认视频地址（建议上线后改为自有 OSS / 静态资源） */
-  DEFAULT_URL:
-    "//lf3-static.bytednsdoc.com/obj/eden-cn/nupenuvpxnuvo/xgplayer_doc/xgplayer-demo.mp4",
-  /** 播放器 ID */
-  PLAYER_ID: "dashboard-tutorial-player",
-} as const;
-
-const { DEFAULT_URL, PLAYER_ID } = VIDEO_CONFIG;
-
 // ============ 状态管理 ============
 
-const activeTab = ref<"video" | "manual" | "widgets">("video");
-const videoUrl = ref(DEFAULT_URL);
-const posterUrl = ref(lockImg);
+const activeTab = ref<"manual" | "widgets">("manual");
 const scrollbarRef = ref<{ $el?: HTMLElement } | null>(null);
 const tocFilter = ref("");
 
@@ -1454,10 +1416,6 @@ const setSimpleEditorDemo = () => {
 
 <style scoped lang="scss">
 .manual-page {
-  &__player {
-    width: 100%;
-  }
-
   /* Tab 内容区占满宽度，避免内部双栏网格被压窄 */
   &__tabs {
     width: 100%;

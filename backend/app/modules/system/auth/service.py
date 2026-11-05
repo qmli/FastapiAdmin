@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, NewType
 
 import ua_parser
-from fastapi import Request
+from Orientaisapi import Request
 from redis.asyncio.client import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -528,16 +528,21 @@ class LoginService:
 
     @staticmethod
     async def logout(redis: Redis, token: str) -> bool:
-        """退出登录"""
-        payload: JWTPayloadSchema = decode_access_token(token=token)
+        """退出登录，删除当前会话的访问令牌、刷新令牌和会话信息。"""
+        # 滑动续期下 JWT exp 可能已过，会话是否有效以 Redis/缓存 TTL 为准，与登录态校验保持一致
+        payload: JWTPayloadSchema = decode_access_token(token=token, verify_exp=not settings.TOKEN_SLIDING_EXPIRE)
         session_id = payload.sub
 
         if not session_id:
             raise CustomException(msg="非法凭证,无法获取会话编号")
 
-        await RedisCURD(redis).delete(f"{RedisInitKeyConfig.ACCESS_TOKEN.key}:{session_id}")
-        await RedisCURD(redis).delete(f"{RedisInitKeyConfig.REFRESH_TOKEN.key}:{session_id}")
-        await RedisCURD(redis).delete(f"{RedisInitKeyConfig.USER_SESSION.key}:{session_id}")
+        deleted = await RedisCURD(redis).delete(
+            f"{RedisInitKeyConfig.ACCESS_TOKEN.key}:{session_id}",
+            f"{RedisInitKeyConfig.REFRESH_TOKEN.key}:{session_id}",
+            f"{RedisInitKeyConfig.USER_SESSION.key}:{session_id}",
+        )
+        if not deleted:
+            return False
 
         logger.info(f"用户退出登录成功,会话编号:{session_id}")
 

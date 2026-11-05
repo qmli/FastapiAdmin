@@ -2,31 +2,31 @@
      <p align="center">
           <img src="./frontend/web/public/logo.png" width="150" height="150" alt="logo" />
      </p>
-     <h1>FastApiAdmin <sup style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.4em; vertical-align: super; margin-left: 5px;">v3.0.0</sup></h1>
+     <h1>OrientaisapiAdmin <sup style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.4em; vertical-align: super; margin-left: 5px;">v3.0.0</sup></h1>
      <h3>🚀 追求极致代码质量，五分钟搭建企业级中后台，开箱即用</h3>
-     <p>基于 <b>FastAPI + Vue3 + TypeScript</b> 的全栈快速开发平台，开箱即用的企业级中后台</p>
+     <p>基于 <b>Orientaisapi + Vue3 + TypeScript</b> 的全栈快速开发平台，开箱即用的企业级中后台</p>
      <p align="center">
-          <a href="https://github.com/fastapiadmin/FastapiAdmin.git" target="_blank">
-               <img src="https://img.shields.io/github/stars/fastapiadmin/FastapiAdmin?style=social" alt="GitHub Stars">
+          <a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git" target="_blank">
+               <img src="https://img.shields.io/github/stars/OrientaisapiAdmin/OrientaisapiAdmin?style=social" alt="GitHub Stars">
           </a>
-          <a href="https://github.com/fastapiadmin/FastapiAdmin/forks" target="_blank">
-               <img src="https://img.shields.io/github/forks/fastapiadmin/FastapiAdmin?style=social" alt="GitHub Forks">
+          <a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/forks" target="_blank">
+               <img src="https://img.shields.io/github/forks/OrientaisapiAdmin/OrientaisapiAdmin?style=social" alt="GitHub Forks">
           </a>
-          <a href="https://gitee.com/fastapiadmin/FastapiAdmin.git" target="_blank">
-               <img src="https://gitee.com/fastapiadmin/FastapiAdmin/badge/star.svg?theme=dark" alt="Gitee Stars">
+          <a href="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git" target="_blank">
+               <img src="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/badge/star.svg?theme=dark" alt="Gitee Stars">
           </a>
-          <a href="https://gitee.com/fastapiadmin/FastapiAdmin.git" target="_blank">
-               <img src="https://gitee.com/fastapiadmin/FastapiAdmin/badge/fork.svg?theme=dark" alt="Gitee Forks">
+          <a href="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git" target="_blank">
+               <img src="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/badge/fork.svg?theme=dark" alt="Gitee Forks">
           </a>
-          <a href="https://atomgit.com/fastapiadmin/FastapiAdmin" target="_blank">
-               <img src="https://atomgit.com/fastapiadmin/FastapiAdmin/star/badge.svg" alt="AtomGit G-Star">
+          <a href="https://atomgit.com/OrientaisapiAdmin/OrientaisapiAdmin" target="_blank">
+               <img src="https://atomgit.com/OrientaisapiAdmin/OrientaisapiAdmin/star/badge.svg" alt="AtomGit G-Star">
           </a>
           <br>
-          <a href="https://gitee.com/fastapiadmin/FastapiAdmin/blob/master/LICENSE" target="_blank">
+          <a href="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/LICENSE" target="_blank">
                <img src="https://img.shields.io/badge/License-MIT-orange" alt="License">
           </a>
-          <a href="https://github.com/fastapiadmin/FastapiAdmin/commits" target="_blank">
-               <img src="https://img.shields.io/github/commit-activity/m/fastapiadmin/FastapiAdmin?style=flat&label=commits" alt="Commit Activity">
+          <a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/commits" target="_blank">
+               <img src="https://img.shields.io/github/commit-activity/m/OrientaisapiAdmin/OrientaisapiAdmin?style=flat&label=commits" alt="Commit Activity">
           </a>
           <img src="https://img.shields.io/badge/Python-≥3.12-blue">
           <img src="https://img.shields.io/badge/NodeJS-≥20.0-blue">
@@ -44,30 +44,30 @@
 
 ![仪表盘](frontend/web/public/dashboard.png)
 
-## 💡 为什么选择 FastapiAdmin？
+## 💡 为什么选择 OrientaisapiAdmin？
 
-| 你需要的 | FastapiAdmin | Django Admin | 纯前端模板 |
+| 你需要的 | OrientaisapiAdmin | Django Admin | 纯前端模板 |
 |---------|:-----------:|:-----------:|:---------:|
 | 🎯 **开箱即用**的后台系统 | ✅ | ⚠️ 功能有限 | ❌ 只有 UI |
-| ⚡ **FastAPI 异步**高性能后端 | ✅ | ❌ 同步为主 | ❌ 无后端 |
+| ⚡ **Orientaisapi 异步**高性能后端 | ✅ | ❌ 同步为主 | ❌ 无后端 |
 | 🔐 **RBAC** 菜单/按钮/数据三级权限 | ✅ | ❌ 基础 | ❌ |
 | 🤖 **代码生成器**（选表 → 出前后端代码） | ✅ | ❌ | ❌ |
 | 🐳 **Docker 一键部署**（含 Nginx + SSL） | ✅ | ❌ | ❌ |
 
-> 👉 详细技术选型对比：[为什么选择 FastapiAdmin？](https://service.fastapiadmin.com/guide/why)
+> 👉 详细技术选型对比：[为什么选择 OrientaisapiAdmin？](https://service.OrientaisapiAdmin.com/guide/why)
 
 ## 🍪 在线体验
 
 | 端 | 地址 | 账号 |
 |----|------|------|
-| 💻 Web 端 | [service.fastapiadmin.com/web](https://service.fastapiadmin.com/web) | `admin` / `123456` |
-| 📖 官方文档 | [service.fastapiadmin.com](https://service.fastapiadmin.com) | 无需登录 |
+| 💻 Web 端 | [service.OrientaisapiAdmin.com/web](https://service.OrientaisapiAdmin.com/web) | `admin` / `123456` |
+| 📖 官方文档 | [service.OrientaisapiAdmin.com](https://service.OrientaisapiAdmin.com) | 无需登录 |
 
 ## 🚀 5 分钟本地跑起来
 
 ```bash
 # 1. 克隆
-git clone https://gitee.com/fastapiadmin/FastapiAdmin.git
+git clone https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 
 # 2. 配置环境
 cp backend/env/.env.example backend/env/.env.dev
@@ -99,8 +99,8 @@ cp docker/.env.example docker/.env    # 填写 MySQL / Redis 密码
 ## 📦 工程结构
 
 ```
-FastapiAdmin/            # Monorepo 全栈工程
-├─ backend/              # FastAPI 后端（Pydantic 2.0 + SQLAlchemy + Alembic）
+OrientaisapiAdmin/            # Monorepo 全栈工程
+├─ backend/              # Orientaisapi 后端（Pydantic 2.0 + SQLAlchemy + Alembic）
 ├─ frontend/
 │   ├── web/             # Vue3 Web 前端（Element Plus + TypeScript）
 │   └── docs/            # VitePress 文档网站
@@ -157,12 +157,12 @@ ENABLED_MODULES = ["generator", "task", "storage"]
 
 ## 📖 文档地址
 
-- 🌐 [官网文档](https://service.fastapiadmin.com) — 完整开发指南、架构设计、二开教程
+- 🌐 [官网文档](https://service.OrientaisapiAdmin.com) — 完整开发指南、架构设计、二开教程
 - 📁 子工程 README：[backend](backend/README.md) · [web](frontend/web/README.md) · [Docker](docker/README.md)
 
 ## 🤝 参与贡献
 
-欢迎提交 Issue / PR！详见 [贡献指南](https://service.fastapiadmin.com/about/contributing)。
+欢迎提交 Issue / PR！详见 [贡献指南](https://service.OrientaisapiAdmin.com/about/contributing)。
 
 ## 👥 社区与支持
 
@@ -173,19 +173,19 @@ ENABLED_MODULES = ["generator", "task", "storage"]
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=fastapiadmin/FastapiAdmin&type=Date)](https://star-history.com/#fastapiadmin/FastapiAdmin&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=OrientaisapiAdmin/OrientaisapiAdmin&type=Date)](https://star-history.com/#OrientaisapiAdmin/OrientaisapiAdmin&Date)
 
 ## 👥 贡献者
-> 感谢以下所有给 FastapiAdmin 贡献过代码的 开发者。
+> 感谢以下所有给 OrientaisapiAdmin 贡献过代码的 开发者。
 
-<a href="https://github.com/fastapiadmin/FastapiAdmin/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=fastapiadmin/FastapiAdmin"/>
+<a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=OrientaisapiAdmin/OrientaisapiAdmin"/>
 </a>
 
 ## 🙏 鸣谢
 
 > 如果你觉得项目有用，请给一个 ⭐️ Star 支持！
 
-- 后端：[FastAPI](https://fastapi.tiangolo.com/) · [Pydantic](https://docs.pydantic.dev/) · [SQLAlchemy](https://www.sqlalchemy.org/) · [APScheduler](https://github.com/agronholm/apscheduler)
+- 后端：[Orientaisapi](https://Orientaisapi.tiangolo.com/) · [Pydantic](https://docs.pydantic.dev/) · [SQLAlchemy](https://www.sqlalchemy.org/) · [APScheduler](https://github.com/agronholm/apscheduler)
 - 前端：[Vue3](https://cn.vuejs.org/) · [TypeScript](https://www.typescriptlang.org/) · [Vite](https://vitejs.dev/) · [Element Plus](https://element-plus.org/)
 - AI：[Agno](https://github.com/agno-agi/agno)

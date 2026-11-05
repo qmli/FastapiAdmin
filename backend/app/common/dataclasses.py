@@ -1,7 +1,7 @@
 import dataclasses
 from datetime import datetime
 
-from fastapi import Response
+from Orientaisapi import Response
 
 
 @dataclasses.dataclass

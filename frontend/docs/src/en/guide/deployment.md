@@ -8,7 +8,7 @@ description: "Deployment guide: Docker Compose, production hardening, Nginx + SS
 
 ## Deployment Overview
 
-FastApiAdmin supports:
+OrientaisapiAdmin supports:
 
 - **Docker Compose** (recommended): Fast, portable
 - **Manual deployment**: For highly customized setups
@@ -16,7 +16,7 @@ FastApiAdmin supports:
 
 ## Docker Compose Deployment (Recommended)
 
-> See [docker/README.md](https://github.com/fastapiadmin/FastapiAdmin/blob/master/docker/README.md) for details.
+> See [docker/README.md](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/docker/README.md) for details.
 
 ### 1. Prerequisites
 
@@ -40,8 +40,8 @@ sudo systemctl start docker && sudo systemctl enable docker
 ### 3. Deploy
 
 ```bash
-git clone https://github.com/fastapiadmin/FastApiAdmin.git
-cd FastApiAdmin
+git clone https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git
+cd OrientaisapiAdmin
 
 # Configure environment
 cp docker/.env.example docker/.env
@@ -94,7 +94,7 @@ Add an A record pointing to your server IP.
 ### Backend
 
 ```bash
-cd FastapiAdmin/backend
+cd OrientaisapiAdmin/backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp env/.env.example env/.env.prod     # Edit as needed
@@ -107,7 +107,7 @@ gunicorn -w 4 -k uvicorn.workers.UvicornWorker 'app.init_app:create_app()' --bin
 ### Frontend
 
 ```bash
-cd FastapiAdmin/frontend/web
+cd OrientaisapiAdmin/frontend/web
 pnpm install && pnpm run build
 # Deploy dist/ to Nginx or any web server
 ```
@@ -120,7 +120,7 @@ server {
     server_name your-domain.com;
 
     location /web {
-        root /path/to/FastapiAdmin/frontend/web;
+        root /path/to/OrientaisapiAdmin/frontend/web;
         index index.html;
         try_files $uri $uri/ /web/index.html;
     }

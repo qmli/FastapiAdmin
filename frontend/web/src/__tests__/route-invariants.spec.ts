@@ -32,7 +32,6 @@ vi.mock("@views/exception/404/index.vue", () => ({ default: { name: "Exception40
 vi.mock("@views/exception/500/index.vue", () => ({ default: { name: "Exception500" } }));
 vi.mock("@views/fastlink/current/profile.vue", () => ({ default: { name: "FastlinkProfile" } }));
 vi.mock("@views/fastlink/changelog/index.vue", () => ({ default: { name: "FastlinkChangelog" } }));
-vi.mock("@views/fastlink/pricing/index.vue", () => ({ default: { name: "FastlinkPricing" } }));
 vi.mock("@views/fastlink/tutorial/index.vue", () => ({ default: { name: "FastlinkTutorial" } }));
 
 type AnyRoute = {

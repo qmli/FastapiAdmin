@@ -1,12 +1,17 @@
+import json
+import math
 import os
 import random
 import re
+import secrets
+import shutil
+import time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
 import aiofiles
-from fastapi import UploadFile
+from Orientaisapi import UploadFile
 
 from app.config.setting import settings
 from app.core.exceptions import CustomException
@@ -423,38 +428,9 @@ class UploadUtil:
 
         cls.validate_file_content_type(content, extension)
 
-        safe_filename = cls.generate_safe_filename(original_filename, extension)
+        safe_filename, filepath = cls.build_storage_file(original_filename, extension, upload_type, target_path)
 
         try:
-            # 根据上传类型选择保存目录
-            type_subdir = {
-                "avatar": "avatar",
-                "param": "param",
-                "resource": "resource",
-            }.get(upload_type, "file")
-
-            # 构建目录路径
-            if target_path and upload_type == "resource":
-                # target_path 是相对于 upload/resource 的子目录
-                # 清理路径，防止路径穿越
-                # 资源管理模块：文件直接保存在目标目录，不自动创建日期子目录
-                safe_target = cls._sanitize_target_path(target_path)
-                dir_path = settings.UPLOAD_FILE_PATH.joinpath(type_subdir, safe_target)
-            elif upload_type == "resource":
-                # 资源管理模块根目录上传：直接保存在 upload/resource/ 下
-                dir_path = settings.UPLOAD_FILE_PATH.joinpath(type_subdir)
-            else:
-                # 其他类型：按日期子目录组织
-                dir_path = settings.UPLOAD_FILE_PATH.joinpath(type_subdir, datetime.now().strftime("%Y/%m/%d"))
-
-            dir_path.mkdir(parents=True, exist_ok=True)
-
-            filepath = dir_path.joinpath(safe_filename)
-
-            if not filepath.resolve().is_relative_to(settings.UPLOAD_FILE_PATH.resolve()):
-                logger.error(f"检测到路径穿越攻击，目标路径: {filepath}")
-                raise CustomException(msg="非法的文件路径")
-
             file_url = urljoin(base_url, str(filepath))
 
             chunk_size = 8 * 1024 * 1024
@@ -469,6 +445,217 @@ class UploadUtil:
         except Exception as e:
             logger.error(f"文件上传失败: {e}")
             raise
+
+    @classmethod
+    def build_storage_file(
+        cls,
+        original_filename: str,
+        extension: str,
+        upload_type: str,
+        target_path: str | None,
+    ) -> tuple[str, Path]:
+        """生成最终保存路径。目录限制在上传根目录内。"""
+        safe_filename = cls.generate_safe_filename(original_filename, extension)
+        type_subdir = {
+            "avatar": "avatar",
+            "param": "param",
+            "resource": "resource",
+        }.get(upload_type, "file")
+
+        if target_path and upload_type == "resource":
+            safe_target = cls._sanitize_target_path(target_path)
+            dir_path = settings.UPLOAD_FILE_PATH.joinpath(type_subdir, safe_target)
+        elif upload_type == "resource":
+            dir_path = settings.UPLOAD_FILE_PATH.joinpath(type_subdir)
+        else:
+            dir_path = settings.UPLOAD_FILE_PATH.joinpath(type_subdir, datetime.now().strftime("%Y/%m/%d"))
+
+        dir_path.mkdir(parents=True, exist_ok=True)
+        filepath = dir_path.joinpath(safe_filename)
+        upload_root = settings.UPLOAD_FILE_PATH.resolve()
+        if not filepath.resolve().is_relative_to(upload_root):
+            logger.error(f"检测到路径穿越攻击，目标路径: {filepath}")
+            raise CustomException(msg="非法的文件路径")
+        return safe_filename, filepath
+
+    _UPLOAD_ID_RE = re.compile(r"^[a-f0-9]{32}$")
+
+    @classmethod
+    def chunk_root(cls) -> Path:
+        """分片临时目录。独立于 static，避免未合并的分片被公开访问。"""
+        root = settings.CHUNK_UPLOAD_PATH.resolve()
+        root.mkdir(parents=True, exist_ok=True)
+        return root
+
+    @classmethod
+    def cleanup_expired_chunks(cls) -> None:
+        """删掉超过保留时间仍未合并的分片目录。"""
+        root = cls.chunk_root()
+        deadline = time.time() - settings.CHUNK_UPLOAD_TTL_HOURS * 3600
+        for child in root.iterdir():
+            if not child.is_dir():
+                continue
+            try:
+                if child.stat().st_mtime < deadline:
+                    shutil.rmtree(child, ignore_errors=True)
+            except OSError:
+                logger.warning(f"清理过期分片失败: {child}")
+
+    @classmethod
+    def _session_dir(cls, upload_id: str) -> Path:
+        if not cls._UPLOAD_ID_RE.fullmatch(upload_id):
+            raise CustomException(msg="上传任务不存在")
+        root = cls.chunk_root()
+        path = (root / upload_id).resolve()
+        if not path.is_relative_to(root):
+            raise CustomException(msg="上传任务不存在")
+        return path
+
+    @classmethod
+    def _read_chunk_meta(cls, upload_id: str) -> tuple[Path, dict]:
+        session_dir = cls._session_dir(upload_id)
+        meta_path = session_dir / "meta.json"
+        if not meta_path.is_file():
+            raise CustomException(msg="上传任务不存在或已过期")
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            logger.error(f"读取分片任务失败: {upload_id}, {exc}")
+            raise CustomException(msg="上传任务已损坏") from exc
+        return session_dir, meta
+
+    @classmethod
+    def init_chunk_upload(
+        cls,
+        *,
+        user_id: int,
+        filename: str,
+        file_size: int,
+        upload_type: str,
+        target_path: str | None,
+    ) -> dict:
+        """创建分片任务。返回 upload_id、片大小和总片数。"""
+        if not user_id:
+            raise CustomException(msg="请先登录")
+        if not filename or not cls.check_path_traversal(filename):
+            raise CustomException(msg="文件名包含非法字符")
+        extension = cls.get_extension_from_filename(filename)
+        if not extension:
+            raise CustomException(msg="无法识别文件类型")
+        cls.validate_file_extension(extension)
+        if file_size <= 0:
+            raise CustomException(msg="文件不能为空")
+        if file_size > settings.CHUNK_UPLOAD_MAX_SIZE:
+            limit_mb = settings.CHUNK_UPLOAD_MAX_SIZE // (1024 * 1024)
+            raise CustomException(msg=f"文件大小超过限制，最大允许 {limit_mb}MB")
+
+        part_size = settings.CHUNK_UPLOAD_PART_SIZE
+        total_chunks = math.ceil(file_size / part_size)
+        cls.cleanup_expired_chunks()
+
+        upload_id = secrets.token_hex(16)
+        session_dir = cls._session_dir(upload_id)
+        session_dir.mkdir(parents=True, exist_ok=False)
+        meta = {
+            "user_id": user_id,
+            "filename": filename,
+            "file_size": file_size,
+            "chunk_size": part_size,
+            "total_chunks": total_chunks,
+            "upload_type": upload_type,
+            "target_path": target_path,
+            "extension": extension,
+        }
+        (session_dir / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        return {"upload_id": upload_id, "chunk_size": part_size, "total_chunks": total_chunks}
+
+    @classmethod
+    def expected_chunk_size(cls, meta: dict, index: int) -> int:
+        total = int(meta["total_chunks"])
+        part_size = int(meta["chunk_size"])
+        file_size = int(meta["file_size"])
+        if index < 0 or index >= total:
+            raise CustomException(msg="分片序号不正确")
+        if index < total - 1:
+            return part_size
+        return file_size - part_size * (total - 1)
+
+    @classmethod
+    async def save_chunk(cls, *, user_id: int, upload_id: str, index: int, file: UploadFile) -> None:
+        """把一片写入临时目录。已写好的同序号分片直接跳过，方便重传。"""
+        session_dir, meta = cls._read_chunk_meta(upload_id)
+        if int(meta["user_id"]) != user_id:
+            raise CustomException(msg="无权继续该上传任务")
+        expected = cls.expected_chunk_size(meta, index)
+        part_path = session_dir / f"{index}.part"
+        if part_path.is_file() and part_path.stat().st_size == expected:
+            return
+
+        tmp_path = session_dir / f"{index}.part.tmp"
+        written = 0
+        try:
+            async with aiofiles.open(tmp_path, "wb") as handle:
+                while True:
+                    block = await file.read(1024 * 1024)
+                    if not block:
+                        break
+                    written += len(block)
+                    if written > expected:
+                        break
+                    await handle.write(block)
+        except Exception:
+            tmp_path.unlink(missing_ok=True)
+            logger.exception(f"写入分片失败: {upload_id} #{index}")
+            raise
+        if written != expected:
+            tmp_path.unlink(missing_ok=True)
+            raise CustomException(msg="分片大小不正确")
+        tmp_path.replace(part_path)
+
+    @classmethod
+    async def complete_chunk_upload(cls, *, user_id: int, upload_id: str, base_url: str) -> tuple[str, Path, str, str]:
+        """按序号合并分片，返回安全文件名、路径、访问地址和原始文件名。"""
+        session_dir, meta = cls._read_chunk_meta(upload_id)
+        if int(meta["user_id"]) != user_id:
+            raise CustomException(msg="无权完成该上传任务")
+
+        total = int(meta["total_chunks"])
+        file_size = int(meta["file_size"])
+        parts: list[Path] = []
+        actual = 0
+        for index in range(total):
+            part_path = session_dir / f"{index}.part"
+            expected = cls.expected_chunk_size(meta, index)
+            if not part_path.is_file() or part_path.stat().st_size != expected:
+                raise CustomException(msg="分片尚未传完")
+            parts.append(part_path)
+            actual += expected
+        if actual != file_size:
+            raise CustomException(msg="分片大小与文件总大小不一致")
+
+        safe_filename, filepath = cls.build_storage_file(
+            str(meta["filename"]),
+            str(meta["extension"]),
+            str(meta["upload_type"]),
+            meta.get("target_path"),
+        )
+        try:
+            async with aiofiles.open(filepath, "wb") as target:
+                for part_path in parts:
+                    async with aiofiles.open(part_path, "rb") as source:
+                        while block := await source.read(1024 * 1024):
+                            await target.write(block)
+        except Exception:
+            filepath.unlink(missing_ok=True)
+            logger.exception(f"合并分片失败: {upload_id}")
+            raise
+        if filepath.stat().st_size != file_size:
+            filepath.unlink(missing_ok=True)
+            raise CustomException(msg="合并后的文件大小不正确")
+
+        shutil.rmtree(session_dir, ignore_errors=True)
+        file_url = urljoin(base_url, str(filepath))
+        return safe_filename, filepath, file_url, str(meta["filename"])
 
     @staticmethod
     def get_file_tree(file_path: str) -> list[dict]:

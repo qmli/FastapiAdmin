@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from fastapi import UploadFile
+from Orientaisapi import UploadFile
 
 from app.config.setting import settings
 from app.core.base_schema import DownloadFileSchema, UploadResponseSchema
@@ -34,6 +34,45 @@ class FileService:
             file_path=f"{filepath}",
             file_name=filename,
             origin_name=file.filename,
+            file_url=f"{file_url}",
+        )
+
+    @classmethod
+    def init_chunk_upload(
+        cls,
+        *,
+        user_id: int,
+        filename: str,
+        file_size: int,
+        upload_type: str,
+        target_path: str | None,
+    ) -> dict:
+        """创建分片上传任务。"""
+        return UploadUtil.init_chunk_upload(
+            user_id=user_id,
+            filename=filename,
+            file_size=file_size,
+            upload_type=upload_type,
+            target_path=target_path,
+        )
+
+    @classmethod
+    async def save_chunk(cls, *, user_id: int, upload_id: str, index: int, file: UploadFile) -> None:
+        """保存一片。"""
+        await UploadUtil.save_chunk(user_id=user_id, upload_id=upload_id, index=index, file=file)
+
+    @classmethod
+    async def complete_chunk_upload(cls, *, user_id: int, upload_id: str, base_url: str) -> UploadResponseSchema:
+        """合并分片并返回与普通上传相同的文件信息。"""
+        filename, filepath, file_url, origin_name = await UploadUtil.complete_chunk_upload(
+            user_id=user_id,
+            upload_id=upload_id,
+            base_url=base_url,
+        )
+        return UploadResponseSchema(
+            file_path=f"{filepath}",
+            file_name=filename,
+            origin_name=origin_name,
             file_url=f"{file_url}",
         )
 

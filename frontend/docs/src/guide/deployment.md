@@ -2,12 +2,12 @@
 layout: doc
 outline: "deep"
 title: 部署指南
-description: FastApiAdmin 多种部署方式详解:Docker Compose 一键部署、生产环境 Nginx + SSL 配置、CI/CD 自动化、多节点架构与性能调优。
+description: OrientaisapiAdmin 多种部署方式详解:Docker Compose 一键部署、生产环境 Nginx + SSL 配置、CI/CD 自动化、多节点架构与性能调优。
 ---
 
 ## 部署方式概述
 
-FastApiAdmin 支持以下部署方式：
+OrientaisapiAdmin 支持以下部署方式：
 
 - **Docker Compose 部署**（推荐）：快速、便捷、可移植
 - **手动部署**：适用于需要高度定制的场景
@@ -15,7 +15,7 @@ FastApiAdmin 支持以下部署方式：
 
 ## 🐳 Docker Compose 部署（推荐）
 
-> 详细说明见项目根目录 [docker/README.md](https://github.com/fastapiadmin/FastapiAdmin/blob/master/docker/README.md)。
+> 详细说明见项目根目录 [docker/README.md](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/docker/README.md)。
 
 ### 1. 环境准备
 
@@ -39,8 +39,8 @@ sudo systemctl start docker && sudo systemctl enable docker
 ### 3. 部署步骤
 
 ```bash
-git clone https://github.com/fastapiadmin/FastApiAdmin.git
-cd FastApiAdmin
+git clone https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git
+cd OrientaisapiAdmin
 
 # 配置环境变量
 cp docker/.env.example docker/.env
@@ -94,7 +94,7 @@ sudo certbot certonly --standalone -d your-domain.com
 
 ```bash
 # 依赖安装
-cd FastapiAdmin/backend
+cd OrientaisapiAdmin/backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -110,7 +110,7 @@ gunicorn -w 4 -k uvicorn.workers.UvicornWorker 'app.init_app:create_app()' --bin
 ### 前端部署
 
 ```bash
-cd FastapiAdmin/frontend/web
+cd OrientaisapiAdmin/frontend/web
 pnpm install && pnpm run build
 # 将 dist/ 目录部署到 Nginx 或其他 Web 服务器
 ```
@@ -124,7 +124,7 @@ server {
 
     # 前端静态文件
     location /web {
-        root /path/to/FastapiAdmin/frontend/web;
+        root /path/to/OrientaisapiAdmin/frontend/web;
         index index.html;
         try_files $uri $uri/ /web/index.html;
     }

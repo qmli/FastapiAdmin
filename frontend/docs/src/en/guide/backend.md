@@ -1,18 +1,18 @@
 ---
 layout: doc
 title: Backend Development Guide
-description: "Backend development guide: FastAPI routing, SQLAlchemy models, Pydantic schemas, service layer patterns."
+description: "Backend development guide: Orientaisapi routing, SQLAlchemy models, Pydantic schemas, service layer patterns."
 outline: "deep"
 ---
 # Backend Development Guide
 
-> For detailed directory structure, migration commands, and date serialization conventions, see [backend/README.md](https://github.com/fastapiadmin/FastapiAdmin/blob/master/backend/README.md).
+> For detailed directory structure, migration commands, and date serialization conventions, see [backend/README.md](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/backend/README.md).
 
 ## Technology Stack
 
 | Technology | Description |
 |------------|-------------|
-| FastAPI 0.115+ | Modern async web framework |
+| Orientaisapi 0.115+ | Modern async web framework |
 | SQLAlchemy 2.0 | ORM framework |
 | Alembic 1.15+ | Database migration tool |
 | Pydantic 2.x | Data validation & serialization |
@@ -103,8 +103,8 @@ The project uses a **plugin-based architecture**. Develop under `backend/app/plu
 ### Controller Example
 
 ```python
-from fastapi import APIRouter, Depends, Path
-from fastapi.responses import JSONResponse
+from Orientaisapi import APIRouter, Depends, Path
+from Orientaisapi.responses import JSONResponse
 
 from app.common.response import SuccessResponse
 from app.core.router_class import OperationLogRoute

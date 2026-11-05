@@ -23,7 +23,7 @@ export const versions: ChangelogVersion[] = [
     features: [
       'Vertical Slice 重构:按业务域竖切分包,新增模块从"跨 5 个目录"变成"开 1 个目录"',
       '插件自动注册:每个新模块只需实现 BasePlugin 接口,启动时由 PluginManager 自动发现并挂载',
-      'FastApp 移动端 1.0:UniApp + Vue3 + Wot Design Uni,一套代码同时产出 H5 / 微信小程序 / Android / iOS',
+      'OrientaisApp 移动端 1.0:UniApp + Vue3 + Wot Design Uni,一套代码同时产出 H5 / 微信小程序 / Android / iOS',
       '代码生成器增强:选表 → 一键生成前后端 CRUD + 路由 + 权限标识 + 表单校验',
     ],
     improvements: [
@@ -108,7 +108,7 @@ export const versions: ChangelogVersion[] = [
     version: 'v2.0.0',
     date: '2025-02-15',
     features: [
-      '后端从 Flask 迁移到 FastAPI:全面拥抱 async/await + Pydantic 类型校验',
+      '后端从 Flask 迁移到 Orientaisapi:全面拥抱 async/await + Pydantic 类型校验',
       '前后端彻底分离:后端纯 API,前端纯 SPA,部署互不依赖',
       'SQLAlchemy 2.0 全新 ORM 层 + Alembic 数据库迁移',
     ],

@@ -28,7 +28,7 @@
  * ```
  *
  * @module useTheme
- * @author FastapiAdmin Team
+ * @author OrientaisapiAdmin Team
  */
 
 import { SystemThemeEnum } from "@/enums/appEnum";

@@ -1,7 +1,7 @@
 """conftest — 模块化 API 接口测试共享 fixture。
 
 提供:
-- test_client: FastAPI TestClient 实例 (session 级复用)
+- test_client: Orientaisapi TestClient 实例 (session 级复用)
 - assert_route: 验证接口路由存在 (status_code != 404)
 """
 
@@ -17,7 +17,7 @@ from unittest.mock import AsyncMock, patch
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pytest
-from fastapi.testclient import TestClient
+from Orientaisapi.testclient import TestClient
 
 # ============================================================
 # 测试环境变量
@@ -249,7 +249,7 @@ def assert_route(
     """断言接口路由存在且返回码符合预期。
 
     Args:
-        test_client: FastAPI TestClient 实例。
+        test_client: Orientaisapi TestClient 实例。
         method: HTTP 方法 (GET/POST/PUT/DELETE 等)。
         path: 接口路径。
         expected_status: 期望的 HTTP 状态码。为 None 时仅校验路由存在 (!= 404)。

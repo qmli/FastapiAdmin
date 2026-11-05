@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 import aiofiles
-from fastapi import UploadFile
+from Orientaisapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.base_schema import AuthSchema

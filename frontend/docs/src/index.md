@@ -4,9 +4,9 @@ editLink: true
 lastUpdated: true
 
 hero:
-  name: "FastApiAdmin"
-  text: "FastAPI + Vue3,一套全栈"
-  tagline: 基于 FastAPI + Vue3 + TypeScript,前后端类型共享。200+ REST 接口开箱即用,AI 代码生成器选表即出全栈 CRUD,Docker Compose 一条命令上线。
+  name: "OrientaisapiAdmin"
+  text: "Orientaisapi + Vue3,一套全栈"
+  tagline: 基于 Orientaisapi + Vue3 + TypeScript,前后端类型共享。200+ REST 接口开箱即用,AI 代码生成器选表即出全栈 CRUD,Docker Compose 一条命令上线。
   image:
     src: /logo.svg
     alt: AI 代码生成器 - 选表即生成完整 CRUD
@@ -16,17 +16,17 @@ hero:
       link: /guide/start
     - theme: alt
       text: 在线预览
-      link: https://service.fastapiadmin.com/web
+      link: https://service.OrientaisapiAdmin.com/web
       target: _blank
 
 features:
   - icon: 📦
     title: 全栈开箱即用
-    details: FastAPI 异步后端 + Vue3 Web 管理后台完整交付，克隆即跑，零额外配置。
+    details: Orientaisapi 异步后端 + Vue3 Web 管理后台完整交付，克隆即跑，零额外配置。
 
   - icon: ⚡
     title: 高性能异步架构
-    details: FastAPI 原生 async/await 支持，Pydantic 自动类型校验，Redis 缓存加速，轻松应对高并发场景。
+    details: Orientaisapi 原生 async/await 支持，Pydantic 自动类型校验，Redis 缓存加速，轻松应对高并发场景。
 
   - icon: 🤖
     title: AI 代码生成器

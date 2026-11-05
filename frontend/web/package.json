@@ -1,5 +1,5 @@
 {
-  "name": "fastapiadmin",
+  "name": "OrientaisapiAdmin",
   "description": "Vue3 + Vite + TypeScript + Element-Plus 的后台管理模板",
   "version": "3.0.0",
   "private": true,
@@ -188,16 +188,8 @@
     "npm": ">=10.0.0",
     "pnpm": ">=8.8.0"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://gitee.com/fastapiadmin/FastapiAdmin.git"
-  },
-  "bugs": {
-    "url": "https://gitee.com/fastapiadmin/FastapiAdmin/issues"
-  },
-  "author": "fastapiadmin <948080782@qq.com>",
-  "license": "MIT",
-  "homepage": "https://gitee.com/fastapiadmin/FastapiAdmin",
+  "author": "iSoft",
+
   "browserslist": [
     "Chrome >= 84",
     "Firefox >= 83",

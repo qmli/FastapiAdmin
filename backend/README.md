@@ -1,6 +1,6 @@
-# FastApiAdmin - Backend
+# OrientaisapiAdmin - Backend
 
-基于 FastAPI 框架构建的企业级后端架构，为前端 Vue3 管理系统提供完整的 API 服务支持。
+基于 Orientaisapi 框架构建的企业级后端架构，为前端 Vue3 管理系统提供完整的 API 服务支持。
 
 > **与仓库根文档的关系**：项目总览、一键前后端启动、演示账号、Docker 部署、架构图与默认端口等请以 [根目录 README.md](../README.md) 为准；**本文档**侧重 `backend/` 目录结构、迁移命令与后端开发约定。
 
@@ -8,7 +8,7 @@
 
 | 技术 | 版本 | 说明 |
 |------|------|------|
-| FastAPI | 0.138.2 | 现代 Web 框架 |
+| Orientaisapi | 0.138.2 | 现代 Web 框架 |
 | SQLAlchemy | 2.0.51 | ORM 框架 |
 | Alembic | 1.18.4 | 数据库迁移工具 |
 | Pydantic | 2.12.5+ | 数据验证与序列化 |
@@ -61,7 +61,7 @@ modules/<模块>/<子域>/
 └── param.py         # 参数模型 - 请求参数
 ```
 
-分包理念（按业务竖切 vs 按技术层次分包）详见 [项目概述](https://service.fastapiadmin.com/guide/overview)。
+分包理念（按业务竖切 vs 按技术层次分包）详见 [项目概述](https://service.OrientaisapiAdmin.com/guide/overview)。
 
 ## 快速开始
 
@@ -130,6 +130,6 @@ uv run ruff check --watch
 
 ## 相关链接
 
-- **FastAPI 官方文档**: [https://fastapi.tiangolo.com/](https://fastapi.tiangolo.com/)
+- **Orientaisapi 官方文档**: [https://Orientaisapi.tiangolo.com/](https://Orientaisapi.tiangolo.com/)
 - **SQLAlchemy 文档**: [https://docs.sqlalchemy.org/](https://docs.sqlalchemy.org/)
 - **Pydantic 文档**: [https://pydantic-docs.helpmanual.io/](https://pydantic-docs.helpmanual.io/)

@@ -63,7 +63,7 @@ class AgnoFactory:
         )
 
         # 创建 Team
-        fastapiadmin_team = Team(
+        OrientaisapiAdmin_team = Team(
             id=team_id,
             user_id=user_id,
             session_id=session_id,
@@ -88,4 +88,4 @@ class AgnoFactory:
             db=db,
         )
 
-        return fastapiadmin_team
+        return OrientaisapiAdmin_team

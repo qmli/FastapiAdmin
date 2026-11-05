@@ -2,9 +2,9 @@ from collections.abc import Mapping
 from datetime import date, datetime, time
 from typing import Any
 
-from fastapi import status
-from fastapi.encoders import jsonable_encoder
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from Orientaisapi import status
+from Orientaisapi.encoders import jsonable_encoder
+from Orientaisapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 from starlette.background import BackgroundTask
 

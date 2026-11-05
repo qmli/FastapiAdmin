@@ -5,7 +5,7 @@ description: "Frontend dev guide: Vue3 + TypeScript + Element Plus, routing, sta
 outline: "deep"
 ---
 
-> For detailed structure, path aliases, and env config, see [frontend/web/README.md](https://github.com/fastapiadmin/FastapiAdmin/blob/master/frontend/web/README.md).
+> For detailed structure, path aliases, and env config, see [frontend/web/README.md](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/frontend/web/README.md).
 
 ## Technology Stack
 

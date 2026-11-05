@@ -15,8 +15,8 @@ from types import SimpleNamespace
 
 import pytest
 from apscheduler.triggers.date import DateTrigger
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
+from Orientaisapi import Orientaisapi
+from Orientaisapi.testclient import TestClient
 
 from app.common.enums import RET, EnvironmentEnum
 from app.config.setting import Settings, settings
@@ -50,9 +50,9 @@ def test_custom_exception_status_resolution() -> None:
     assert resolve_http_status(999999) == 400
 
 
-def _exception_probe_app() -> FastAPI:
+def _exception_probe_app() -> Orientaisapi:
     """最小应用：注册与生产一致的异常处理器。"""
-    app = FastAPI()
+    app = Orientaisapi()
     handle_exception(app)
 
     @app.get("/captcha-expired")
@@ -150,8 +150,8 @@ def test_registering_code_block_job_reports_clear_error_when_disabled(monkeypatc
 # ── 3. 生产 CORS 不再回落通配 ────────────────────────────────────────────────
 
 
-def _cors_probe_app() -> FastAPI:
-    app = FastAPI()
+def _cors_probe_app() -> Orientaisapi:
+    app = Orientaisapi()
     app.add_middleware(CustomCORSMiddleware)
 
     @app.get("/probe")
@@ -325,7 +325,7 @@ def test_client_side_errors_keep_4xx() -> None:
 
 def test_internal_failure_body_is_generic_and_hides_details() -> None:
     """意外异常 → 全局处理器：500 + 通用文案，内部细节只进日志（t19）。"""
-    app = FastAPI()
+    app = Orientaisapi()
     handle_exception(app)
 
     @app.get("/internal")
@@ -406,7 +406,7 @@ def test_no_internal_wrapping_helper_anywhere() -> None:
 
 def test_business_errors_can_pass_through_broad_except_guards() -> None:
     """示范正确写法：宽泛 except 前先 `except CustomException: raise`，业务 400 不被改写。"""
-    app = FastAPI()
+    app = Orientaisapi()
     handle_exception(app)
 
     async def _service() -> None:
@@ -454,7 +454,7 @@ def test_localhost_hosts_are_configurable() -> None:
     restricted = Settings(_env_file=None, ALLOW_LOCALHOST_HOSTS=False)
     assert "localhost" not in restricted.ALLOWED_HOSTS
     assert "127.0.0.1" not in restricted.ALLOWED_HOSTS
-    assert restricted.ALLOWED_HOSTS == ["service.fastapiadmin.com", "*.fastapiadmin.com"]
+    assert restricted.ALLOWED_HOSTS == ["service.OrientaisapiAdmin.com", "*.OrientaisapiAdmin.com"]
 
 
 def test_health_exposes_scheduler_and_cors_state() -> None:

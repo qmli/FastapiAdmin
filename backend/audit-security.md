@@ -1,8 +1,8 @@
-# FastapiAdmin 安全审计报告：认证 / 授权 / 敏感信息
+# OrientaisapiAdmin 安全审计报告：认证 / 授权 / 敏感信息
 
 - 审计任务：`t4` — 安全审计（认证 / 授权 / 敏感信息）
 - 审计对象：后端（`backend/app`、`backend/main.py`、`backend/env/*`、`backend/sql/*`、`backend/logs/*`）及必要的关联面（`docker/nginx/nginx.conf`、`frontend/web/src/utils/auth/index.ts`、`frontend/web/.env`、git 历史）
-- 工作区：`/Users/tao/workspace/FastapiAdmin`（分支工作树，含未提交改动）
+- 工作区：`/Users/tao/workspace/OrientaisapiAdmin`（分支工作树，含未提交改动）
 - 审计时间点：审计时刻工作区实际内容
 - 约束遵守：**只读审计**。未安装依赖、未启动服务、未提交 git、未做任何破坏性或对外发包的利用尝试；仅新增本报告文件。
 - 证据规则：`文件:行号` 为审计时刻实际内容；命令输出为在本地对工作区/仓库的只读操作结果。所有"可利用性"结论都标注了前置条件，未验证的部分进入第 6 节「待验证」。
@@ -21,7 +21,7 @@
 | **S3** | **high** | 停用/删除用户、重置口令、撤销角色后**既有会话不被撤销**：认证只看 Redis 会话里的 `user_status`，每请求查库只校验"用户存在且未删除"，不校验 DB 的 `status`；会话滑动续期最长 7 天 | `backend/app/core/dependencies.py:162-182`（用会话里的 `user_status`，DB 查询未含 `status` 条件）、`backend/app/modules/system/user/service.py:145-168`（删除用户不清理会话）、`288-295`（重置口令不清理会话）、`backend/app/modules/system/auth/service.py:531-533`（仅登出自身会话）；权限取自会话快照 `dependencies.py:185-189` | 1) `_authenticate` 增加 `user_obj.status != 0 → 401` 并即时清理会话；2) 停用/删除/改密/角色变更后按 `user_id` 扫描并删除 `user_session:{sid}`；3) 会话内权限改为每请求/短 TTL 重算 |
 | **S4** | **high** | 第三方 OAuth 的 `redirect_uri` 完全由请求方指定、无任何域名白名单校验；登录成功后按该地址 302 重定向并把 `access_token`/`refresh_token` 拼进 **URL query** → 钓鱼链接可让受害者把自己的令牌交到攻击者域 | `backend/app/modules/system/auth/oauth_service.py:410-439`（原样保存 `redirect_uri`）、`474-479` + `51-60`（成功重定向携带令牌）、`backend/app/modules/system/auth/controller.py:93-107`；`OAUTH_ALLOWED_HOSTS` 只校验回调域不校验前端回跳域（`setting.py:150`、`oauth_service.py:35-43`） | 1) `redirect_uri` 必须命中配置白名单，否则拒绝（缺失时才回落 `OAUTH_FRONTEND_FALLBACK`）；2) 令牌改为短时一次性 code，由前端换 token，禁止出现在 URL；3) 该端点对 `redirect_uri` 做同源/相对路径限制 |
 | **S5** | **high** | `/api/v1/system/user/register` 无鉴权、无验证码、无开关，任何人可无限注册账号；同时登录验证码是"假滑块"（服务端只查 key 状态，无任何人机证据），`/captcha/get` + `/captcha/slider/complete` 可脚本化 → 账号爆破与刷号成本极低 | `backend/app/modules/system/user/controller.py:84-92`（无依赖）、`backend/app/core/dependencies.py:192-234`（授权类与注册无关）、`backend/app/modules/system/auth/service.py:540-549`（作者自述"只能提高滥用成本"）、`196-204`、`155-173`（限流仅按 IP，10 次/分钟） | 1) 注册接口加开关（默认关）+ 验证码 + 邮箱/短信校验；2) 换服务端出题的图形/行为验证码；3) 登录限流改为 账号+IP 双维度并收紧窗口 |
-| **S6** | **high** | DEBUG 级别下数据库驱动把**含实参值的完整 SQL** 写入日志，口令哈希明文落盘；`backend/logs/fastapiadmin.log` 中已有 24 行包含种子口令哈希 | `backend/app/core/logger.py:57,71-94`（`aiosqlite` 未列入降噪名单）、实测 `backend/logs/fastapiadmin.log:8407`（见 §7.2）；`backend/.gitignore` 未忽略日志本身，但 `backend/logs` 已在根 `.gitignore` 中 | 1) 将 `aiosqlite`/`aioboto3` 等驱动 logger 一并置为 WARNING；2) DEBUG 级别禁止写文件 sink，或对 SQL 值做脱敏；3) 清理现存日志并按需轮换密钥（哈希已在本地明文出现） |
+| **S6** | **high** | DEBUG 级别下数据库驱动把**含实参值的完整 SQL** 写入日志，口令哈希明文落盘；`backend/logs/OrientaisapiAdmin.log` 中已有 24 行包含种子口令哈希 | `backend/app/core/logger.py:57,71-94`（`aiosqlite` 未列入降噪名单）、实测 `backend/logs/OrientaisapiAdmin.log:8407`（见 §7.2）；`backend/.gitignore` 未忽略日志本身，但 `backend/logs` 已在根 `.gitignore` 中 | 1) 将 `aiosqlite`/`aioboto3` 等驱动 logger 一并置为 WARNING；2) DEBUG 级别禁止写文件 sink，或对 SQL 值做脱敏；3) 清理现存日志并按需轮换密钥（哈希已在本地明文出现） |
 
 ### 1.2 可排期修复（medium）
 
@@ -47,7 +47,7 @@
 | **S19** | low | 数据权限（data_scope）实现依赖模型有 `created_id`，无该字段的模型完全不参与过滤（登录/操作日志、字典、参数、定时任务等） | `backend/app/core/permission.py:29-40`、`backend/app/core/base_crud.py:321-325`、`backend/app/modules/system/log/model.py:23,40`、`backend/app/modules/task/cronjob/job/model.py:7` | 明确这些表的可见范围并写进权限矩阵；日志类接口保持管理员专属 |
 | **S20** | low | 前端"锁屏加密密钥"`VITE_LOCK_ENCRYPT_KEY = s3cur3k3y4adpro` 硬编码，且该文件（`frontend/web/.env`）**当前仍被 git 跟踪**（`.gitignore` 后来才加入该路径，已跟踪文件不会被自动忽略） | `frontend/web/.env:25`（`git ls-files --error-unmatch frontend/web/.env` 命中）、`frontend/web/src/layouts/fa-screen-lock/index.vue:168` | 客户端固定密钥无法真正保密，锁屏只作"防窥"用途，不得复用为任何数据加密密钥；如需保留该文件，请 `git rm --cached frontend/web/.env` 并改用 `.example` |
 | **S21** | low | `.env.prod` 中的 `DEMO_ENABLE=True` 是**无效配置**（`Settings` 无该字段且 `extra="ignore"`），演示模式实际由 Redis 系统参数控制 → 运维误以为"演示写保护已开启" | `backend/env/.env.prod:13`、`backend/app/config/setting.py:16-21`（model_config）、`backend/app/core/middlewares.py:48-58`；已被 `docker/audit-deploy.md` 记为 medium | 删除该变量或实现为真实开关，并在文档中说明演示模式配置位置 |
-| **S22** | low | 本地 `env/.env.dev`、`env/.env.prod` 含真实凭据（生产 DB/Redis 口令、可用 LLM API Key），且**历史上曾被提交进 git**（后续 `xxxx` 脱敏并删除文件，但旧提交仍在历史中） | `backend/env/.env.prod`（工作区文件）、`git log -S "FastApi123abc"` 命中 `2ba5b321`、`16054f6c`、`3b45ca2b` 等（见 §7.3） | 视为已泄露：轮换全部相关口令与 API Key；历史清理（`git filter-repo`）或直接废弃该仓库副本 |
+| **S22** | low | 本地 `env/.env.dev`、`env/.env.prod` 含真实凭据（生产 DB/Redis 口令、可用 LLM API Key），且**历史上曾被提交进 git**（后续 `xxxx` 脱敏并删除文件，但旧提交仍在历史中） | `backend/env/.env.prod`（工作区文件）、`git log -S "Orientaisapi123abc"` 命中 `2ba5b321`、`16054f6c`、`3b45ca2b` 等（见 §7.3） | 视为已泄露：轮换全部相关口令与 API Key；历史清理（`git filter-repo`）或直接废弃该仓库副本 |
 | **S23** | low | 令牌过期语义失效：滑动续期开启时 JWT 的 `exp` **完全不校验**，访问令牌在会话存活期内（最长 7 天）永远有效；且 `_authenticate` 不比对 Redis 中存的活动令牌，无法撤销单个令牌（只能整体删会话） | `backend/app/config/setting.py:71`、`backend/app/core/dependencies.py:105-106`、`backend/app/core/security.py:119-139`、`backend/app/modules/system/auth/service.py:531-533` | 滑动续期改为"服务端 TTL 决定、但 JWT exp 仍校验一个较短上限"；`_authenticate` 比对 `access_token:{sid}` 的值，实现单令牌吊销 |
 
 ---
@@ -61,7 +61,7 @@
 - `SECRET_KEY` 的声明带默认值，且注释声称"必须通过环境变量设置，无默认值"，但代码并未强制：
   `backend/app/config/setting.py:66`
   ```python
-  SECRET_KEY: str = "fastapiadmin-dev-secret-key-do-not-use-in-production"
+  SECRET_KEY: str = "OrientaisapiAdmin-dev-secret-key-do-not-use-in-production"
   ```
 - `backend/env/.env.dev`、`backend/env/.env.prod` **都不包含 `SECRET_KEY`**（见 §7.4 的 `grep` 结果），docker 编排同样未注入（`docker/audit-deploy.md` B1）。配置源为 `.env.{ENVIRONMENT}`（`setting.py:16-21,324-329`），因此所有环境实际使用上述公开字符串。
 - 令牌签发/校验都使用该密钥与 `HS256`：`backend/app/core/security.py:112-116`、`139`。`algorithms` 固定为配置算法（无 `alg=none` 风险）。
@@ -156,7 +156,7 @@
 **事实**
 
 - `setup_logger` 把根 logger 与所有既有 logger 接到 `InterceptHandler`，并把 `LOGGER_LEVEL`（dev 默认 `DEBUG`）作为级别；降噪白名单**不含 `aiosqlite`**：`backend/app/core/logger.py:49-94`（`aiomysql` 在列，`aiosqlite` 不在）。
-- 实测日志中 24 行包含种子口令哈希明文，例如 `backend/logs/fastapiadmin.log:8407`：
+- 实测日志中 24 行包含种子口令哈希明文，例如 `backend/logs/OrientaisapiAdmin.log:8407`：
   ```
   2026-10-04 03:57:52.396 | DEBUG | aiosqlite.core:_connection_worker_thread:62 - executing functools.partial(..., 'INSERT INTO sys_user (username, password, name, ...' ... pbkdf2-sha256$600000$XX20aO1v73xS0JnoewXNtw==$PEaVHV1N5L7PfYQw2lCAQOc4h
   ```
@@ -169,8 +169,8 @@
 
 ### S7 [medium] 生产无条件暴露 `/docs`、`/redoc`、`/openapi.json`
 
-- `FASTAPI_CONFIG` 只把 `docs_url`/`redoc_url` 设为 `None`（`setting.py:308-310`），但 `register_docs` 又**无条件**注册 `/docs`、`/redoc`（`app/__init__.py:95-123`），无 `ENVIRONMENT` 判断；`openapi_url` 保持默认（`/openapi.json`）。
-- `ROOT_PATH="/api/v1"` 经 Starlette 的 `get_route_path` 生效（`.venv/.../starlette/_utils.py:90-102`、`fastapi/applications.py:1160-1163`），故实际外部路径为 `/api/v1/docs`、`/api/v1/redoc`、`/api/v1/openapi.json`，全部落在 nginx 的 `location /api/v1` 代理范围内（`docker/nginx/nginx.conf:116-135`）。
+- `Orientaisapi_CONFIG` 只把 `docs_url`/`redoc_url` 设为 `None`（`setting.py:308-310`），但 `register_docs` 又**无条件**注册 `/docs`、`/redoc`（`app/__init__.py:95-123`），无 `ENVIRONMENT` 判断；`openapi_url` 保持默认（`/openapi.json`）。
+- `ROOT_PATH="/api/v1"` 经 Starlette 的 `get_route_path` 生效（`.venv/.../starlette/_utils.py:90-102`、`Orientaisapi/applications.py:1160-1163`），故实际外部路径为 `/api/v1/docs`、`/api/v1/redoc`、`/api/v1/openapi.json`，全部落在 nginx 的 `location /api/v1` 代理范围内（`docker/nginx/nginx.conf:116-135`）。
 - 可利用性：无需认证即可下载完整 API 结构（接口清单、请求/响应 schema、字段名），显著降低后续攻击成本。修复见速览表 S7。
 
 ### S8 [medium] 未鉴权接口暴露系统配置与业务数据
@@ -312,7 +312,7 @@
 | V3 | OAuth 重定向链在"已配置渠道密钥"时的实际行为（本地默认未配置渠道密钥，无法端到端复现） | 在测试环境填入测试用 GitHub OAuth App（`OAUTH_GITHUB_CLIENT_ID/SECRET`），用 `redirect_uri=https://example.com/cb` 走完授权，检查 302 Location 是否携带 `access_token` |
 | V4 | 停用用户后旧会话是否仍可用（S3 的动态确认） | 用 A 账号登录取 token → 管理员停用 A → 用同一 token 请求 `/api/v1/system/user/current/info`，观察是否仍 200 |
 | V5 | `mobile` 是否存在重复数据（影响手机号登录串号） | 只读 SQL：`SELECT mobile, COUNT(*) FROM sys_user WHERE mobile IS NOT NULL GROUP BY mobile HAVING COUNT(*)>1;` |
-| V6 | `backend/env/.env.dev|.env.prod` 中的真实凭据是否曾被推送到远端（本地 git 历史命中 `FastApi123abc`，但未确认远端是否可达） | `git log --all -S "FastApi123abc" --oneline`（已确认本地历史命中）、`git remote -v` 与远端仓库可见性核查；无论结果如何，按 S22 直接轮换 |
+| V6 | `backend/env/.env.dev|.env.prod` 中的真实凭据是否曾被推送到远端（本地 git 历史命中 `Orientaisapi123abc`，但未确认远端是否可达） | `git log --all -S "Orientaisapi123abc" --oneline`（已确认本地历史命中）、`git remote -v` 与远端仓库可见性核查；无论结果如何，按 S22 直接轮换 |
 | V7 | 生产环境 `PROD_CORS_ORIGINS` 是否实际配置（代码默认回落到 `["*"]`） | 在目标环境执行 `python -c` 加载 `settings` 打印 `ALLOW_ORIGINS`；或查看部署用的 `.env`（`docker/.env` 未入库，需在服务器上核对） |
 | V8 | 定时任务 `exec` 能力在生产是否真的开放 | 在目标环境读取 `SCHEDULER_ALLOW_CODE_EXEC` 生效值（`python -c "from app.config.setting import settings; print(settings.SCHEDULER_ALLOW_CODE_EXEC)"`） |
 | V9 | 缓存监控接口能否读到他人会话（需一个具备 `module_monitor:cache:query` 的测试账号） | 测试环境：先 `GET /api/v1/monitor/online/list` 取 `session_id`，再 `GET /api/v1/monitor/cache/get/value/user_session/<sid>`，观察是否返回会话 JSON |
@@ -340,27 +340,27 @@ MATCH: 123456
 ### 7.2 日志中的口令哈希（本机只读 grep）
 
 ```
-$ grep -rc "pbkdf2-sha256" backend/logs/fastapiadmin.log
+$ grep -rc "pbkdf2-sha256" backend/logs/OrientaisapiAdmin.log
 24
-$ sed -n '8407p' backend/logs/fastapiadmin.log | grep -o "pbkdf2-sha256\$[0-9]*\$[^']*"
+$ sed -n '8407p' backend/logs/OrientaisapiAdmin.log | grep -o "pbkdf2-sha256\$[0-9]*\$[^']*"
 pbkdf2-sha256$600000$XX20aO1v73xS0JnoewXNtw==$PEaVHV1N5L7PfYQw2lCAQOc4h
 $ grep -rc "Bearer " backend/logs/*.log
-backend/logs/fastapiadmin.log:0        # 未发现令牌落日志
+backend/logs/OrientaisapiAdmin.log:0        # 未发现令牌落日志
 ```
 
 ### 7.3 git 历史中的真实凭据（只读）
 
 ```
-$ git log --all --oneline -S "FastApi123abc"
+$ git log --all --oneline -S "Orientaisapi123abc"
 2ba5b321 fix: 统一数据库和Redis的密码为小写格式
 37d4dade feat(nginx): 更新SSL证书路径配置
 c178b996 chore: 删除前后端环境配置文件
 ...
 $ git show 2ba5b321 | grep -n "PASSWORD"
--      MYSQL_ROOT_PASSWORD: "FastApi123abc"
--      MYSQL_PASSWORD: "FastApi123abc"
--      DATABASE_PASSWORD: "FastApi123abc"
--      REDIS_PASSWORD: "FastApi123abc"
+-      MYSQL_ROOT_PASSWORD: "Orientaisapi123abc"
+-      MYSQL_PASSWORD: "Orientaisapi123abc"
+-      DATABASE_PASSWORD: "Orientaisapi123abc"
+-      REDIS_PASSWORD: "Orientaisapi123abc"
 ```
 
 `git ls-files` 显示：`backend/env/.env.dev`、`backend/env/.env.prod` 已从索引移除（当前只保留 `.env.example`），但历史提交仍可检出（S22）；另需注意 `frontend/web/.env` **仍在跟踪中**（S20），即便 `.gitignore` 已列入该路径。

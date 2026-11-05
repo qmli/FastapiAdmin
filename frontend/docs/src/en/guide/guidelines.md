@@ -7,7 +7,7 @@ description: "Team dev guidelines: code style, Git workflow, code review, commit
 
 ## 📚 Guidelines Overview
 
-To ensure project code consistency, readability, and maintainability, the FastApiAdmin project has established the following development guidelines. All developers participating in the project should follow these guidelines.
+To ensure project code consistency, readability, and maintainability, the OrientaisapiAdmin project has established the following development guidelines. All developers participating in the project should follow these guidelines.
 
 ## 🎨 Frontend Development Guidelines
 
@@ -154,9 +154,9 @@ To ensure project code consistency, readability, and maintainability, the FastAp
 - Leave one blank line between methods
 - Group import statements by standard library, third-party library, and local library
 
-#### 1.2 FastAPI Guidelines
+#### 1.2 Orientaisapi Guidelines
 
-- Use FastAPI decorators to define routes
+- Use Orientaisapi decorators to define routes
 - Use Pydantic models to define request and response data
 - Use dependency injection for authentication and authorization
 - Use path parameters and query parameters
@@ -377,7 +377,7 @@ docs: Update development documentation
 
 - [TypeScript Official Documentation](https://www.typescriptlang.org/docs/)
 - [Vue Official Documentation](https://vuejs.org/docs/)
-- [FastAPI Official Documentation](https://fastapi.tiangolo.com/)
+- [Orientaisapi Official Documentation](https://Orientaisapi.tiangolo.com/)
 - [SQLAlchemy Official Documentation](https://docs.sqlalchemy.org/)
 - [PEP 8 Style Guide](https://peps.python.org/pep-0008/)
 - [Conventional Commits](https://www.conventionalcommits.org/)
@@ -390,4 +390,4 @@ If you have any suggestions or improvements for the development guidelines, plea
 
 ## 📄 License Agreement
 
-This development guidelines document adopts the MIT License, consistent with the FastApiAdmin project.
+This development guidelines document adopts the MIT License, consistent with the OrientaisapiAdmin project.

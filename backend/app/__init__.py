@@ -1,13 +1,13 @@
-"""FastapiAdmin 应用工厂：唯一的应用构建与生命周期定义点。"""
+"""OrientaisapiAdmin 应用工厂：唯一的应用构建与生命周期定义点。"""
 
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
-from fastapi.concurrency import asynccontextmanager
-from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
-from fastapi.responses import FileResponse, HTMLResponse
-from fastapi.staticfiles import StaticFiles
+from Orientaisapi import Orientaisapi, HTTPException
+from Orientaisapi.concurrency import asynccontextmanager
+from Orientaisapi.openapi.docs import get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
+from Orientaisapi.responses import FileResponse, HTMLResponse
+from Orientaisapi.staticfiles import StaticFiles
 
 from .config import path_conf
 from .config.setting import settings
@@ -18,7 +18,7 @@ from .utils.console import console_end, console_start
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncGenerator[Any, Any]:
+async def lifespan(app: Orientaisapi) -> AsyncGenerator[Any, Any]:
     from app.core.ap_scheduler import SchedulerUtil
     from app.core.database import async_engine
     from app.core.redis_crud import redis_connect
@@ -68,7 +68,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[Any, Any]:
         console_end()
 
 
-def register_middlewares(app: FastAPI) -> None:
+def register_middlewares(app: Orientaisapi) -> None:
     for middleware in settings.MIDDLEWARE_LIST[::-1]:
         if not middleware:
             continue
@@ -76,11 +76,11 @@ def register_middlewares(app: FastAPI) -> None:
         app.add_middleware(middleware)
 
 
-def register_exceptions(app: FastAPI) -> None:
+def register_exceptions(app: Orientaisapi) -> None:
     handle_exception(app)
 
 
-def register_routers(app: FastAPI) -> None:
+def register_routers(app: Orientaisapi) -> None:
     from app.api.v1.routers import api_v1
     app.include_router(api_v1)
 
@@ -88,13 +88,13 @@ def register_routers(app: FastAPI) -> None:
     dynamic_router.init_app(app)
 
 
-def register_static(app: FastAPI) -> None:
+def register_static(app: Orientaisapi) -> None:
     """注册静态文件路由。"""
     path_conf.STATIC_DIR.mkdir(parents=True, exist_ok=True)
     app.mount(path=settings.STATIC_URL, app=StaticFiles(directory=path_conf.STATIC_DIR), name=path_conf.STATIC_DIR.name)
 
 
-def register_docs(app: FastAPI) -> None:
+def register_docs(app: Orientaisapi) -> None:
     """注册文档路由。"""
     swagger_ui_redirect_url = str(app.swagger_ui_oauth2_redirect_url)
     root_openapi_url = str(app.root_path) + str(app.openapi_url)
@@ -124,7 +124,7 @@ def register_docs(app: FastAPI) -> None:
         )
 
 
-def register_frontend(app: FastAPI) -> None:
+def register_frontend(app: Orientaisapi) -> None:
     """把构建产物挂到 /web。
 
     ``root_path`` 为 ``/api/v1`` 时，浏览器访问 ``/api/v1/web`` 也会落到这里。
@@ -152,15 +152,15 @@ def register_frontend(app: FastAPI) -> None:
         return FileResponse(target)
 
 
-def create_app() -> FastAPI:
-    """创建 FastAPI 应用实例并完成日志、中间件、路由与静态资源注册。
+def create_app() -> Orientaisapi:
+    """创建 Orientaisapi 应用实例并完成日志、中间件、路由与静态资源注册。
 
     返回:
-    - FastAPI: 已配置生命周期的应用对象。
+    - Orientaisapi: 已配置生命周期的应用对象。
     """
 
-    # 创建FastAPI应用
-    app = FastAPI(**settings.FASTAPI_CONFIG, lifespan=lifespan)
+    # 创建Orientaisapi应用
+    app = Orientaisapi(**settings.Orientaisapi_CONFIG, lifespan=lifespan)
     # 注册异常处理器
     register_exceptions(app)
     # 注册中间件

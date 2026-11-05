@@ -26,7 +26,7 @@
  * - headerBar: 顶部栏功能配置
  *
  * @module config
- * @author FastapiAdmin Team
+ * @author OrientaisapiAdmin Team
  */
 
 import { configImages } from "./assets/images";

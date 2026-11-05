@@ -1,0 +1,9 @@
+# 插件元数据（可选）：供文档、运维与 module_application.portal 展示使用。
+# 不用于运行时 pip 安装依赖；依赖见仓库根目录 pyproject.toml / uv.lock。
+
+name = "license"
+title = "许可证"
+version = "1.0.0"
+description = "维护许可证记录，并下载生成的许可证文件。"
+optional = true
+tags = ["license", "download"]

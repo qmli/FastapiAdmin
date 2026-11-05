@@ -1,5 +1,5 @@
-from fastapi import APIRouter, Security
-from fastapi.responses import JSONResponse
+from Orientaisapi import APIRouter, Security
+from Orientaisapi.responses import JSONResponse
 
 from app.common.response import ResponseSchema, SuccessResponse
 from app.core.dependencies import AuthPermission

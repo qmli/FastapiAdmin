@@ -16,10 +16,10 @@
     <ElScrollbar class="flex-1 min-h-0 overflow-y-scroll scrollbar-thin">
       <ul>
         <li
-          v-for="(item, index) in noticeList"
-          :key="item.title + item.time"
+          v-for="item in noticeList"
+          :key="item.id ?? `${item.title}-${item.time}`"
           class="box-border flex-c px-3.5 py-3.5 c-p last:border-b-0 hover:bg-g-200/60"
-          @click="handleMarkAsRead(index)"
+          @click="handleOpenNotice(item)"
         >
           <div
             class="size-9 leading-9 text-center rounded-lg flex-cc"
@@ -28,10 +28,18 @@
             <FaSvgIcon class="text-lg bg-transparent!" :icon="getNoticeIcon(item.type)" />
           </div>
           <div class="w-[calc(100%-45px)] ml-3.5">
-            <h4 class="text-sm font-normal leading-5.5 text-g-900">{{ item.title }}</h4>
+            <h4
+              class="text-sm leading-5.5"
+              :class="item.read ? 'font-normal text-g-500' : 'font-medium text-g-900'"
+            >
+              {{ item.title }}
+            </h4>
             <p class="mt-1.5 text-xs text-g-500">{{ item.time }}</p>
           </div>
-          <div v-if="!item.read" class="ml-2 size-2 rounded-full bg-danger shrink-0"></div>
+          <span v-if="item.read" class="ml-2 shrink-0 text-xs text-g-400">
+            {{ $t("notice.read") }}
+          </span>
+          <div v-else class="ml-2 size-2 rounded-full bg-danger shrink-0"></div>
         </li>
       </ul>
 
@@ -51,21 +59,60 @@
       </ElButton>
     </div>
   </div>
+
+  <FaDialog
+    v-model="detailVisible"
+    :title="$t('notice.detail')"
+    width="min(920px, calc(100vw - 48px))"
+    dialog-class="fa-notice-detail"
+    modal-class="fa-notice-detail"
+    form-mode="detail"
+    confirm-text="关闭"
+    @close="detailVisible = false"
+  >
+    <div v-if="activeNotice" class="notice-detail">
+      <div class="notice-detail__head">
+        <h3 class="notice-detail__title">{{ activeNotice.title }}</h3>
+        <div class="notice-detail__meta">
+          <FaStatusTag
+            :type="activeNotice.type === 2 ? 'warning' : 'primary'"
+            :label="noticeTypeLabel(activeNotice.type)"
+          />
+          <span class="notice-detail__time">{{ activeNotice.time }}</span>
+        </div>
+        <p v-if="activeNotice.description.trim()" class="notice-detail__desc">
+          {{ activeNotice.description }}
+        </p>
+      </div>
+      <div class="notice-detail__body">
+        <FaMarkdownRenderer v-if="activeNotice.content" :content="activeNotice.content" />
+        <span v-else class="text-xs text-g-500">{{ $t("notice.emptyContent") }}</span>
+      </div>
+    </div>
+  </FaDialog>
 </template>
 
 <script setup lang="ts">
 import { ref, watch, onMounted } from "vue";
+import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 
 import NoticeAPI from "@/api/module_system/notice";
+import { useDictStore, useNoticeStore } from "@stores";
 
 defineOptions({ name: "FaNotification" });
 
 const router = useRouter();
+const { t } = useI18n();
+const dictStore = useDictStore();
+const noticeStore = useNoticeStore();
 
 interface NoticeItem {
+  id?: number;
   title: string;
   time: string;
+  content: string;
+  description: string;
   read: boolean;
   type: number;
 }
@@ -86,19 +133,33 @@ const show = ref(false);
 const visible = ref(false);
 const noticeList = ref<NoticeItem[]>([]);
 const loading = ref(false);
+const detailVisible = ref(false);
+const activeNotice = ref<NoticeItem | null>(null);
 
 const getNoticeIcon = (type: number) =>
   type === 2 ? "ri:megaphone-line" : "ri:notification-3-line";
+
+function noticeTypeLabel(type?: number) {
+  const fallback = type === 2 ? t("notice.typeAnnounce") : t("notice.typeNotice");
+  const lab = dictStore.getDictLabel("sys_notice_type", String(type ?? 1));
+  if (typeof lab === "string") return fallback;
+  return lab.dict_label || fallback;
+}
 
 const fetchNotices = async () => {
   loading.value = true;
   try {
     const res = await NoticeAPI.listNoticeAvailable();
     const items = res.data?.data ?? [];
+    const readSet = new Set(noticeStore.readIds);
+    noticeStore.applyAvailable(items);
     noticeList.value = items.map((n) => ({
+      id: n.id,
       title: n.notice_title ?? "",
       time: n.created_time ?? "",
-      read: false,
+      content: n.notice_content ?? "",
+      description: n.description ?? "",
+      read: n.id != null && readSet.has(n.id),
       type: Number(n.notice_type) || 1,
     }));
   } catch {
@@ -118,11 +179,12 @@ const handleViewAll = () => {
   emit("update:value", false);
 };
 
-const handleMarkAsRead = (index: number) => {
-  const item = noticeList.value[index];
-  if (item && !item.read) {
+const handleOpenNotice = (item: NoticeItem) => {
+  activeNotice.value = item;
+  detailVisible.value = true;
+  if (!item.read && item.id != null) {
     item.read = true;
-    // 本地标记已读；全局计数由 noticeStore 管理
+    noticeStore.markAsRead(item.id);
   }
 };
 
@@ -182,5 +244,66 @@ watch(
 
 .dark .scrollbar-thin::-webkit-scrollbar-thumb {
   background-color: var(--fa-scrollbar-thumb-dark) !important;
+}
+
+.notice-detail__head {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+.notice-detail__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--el-text-color-primary);
+}
+
+.notice-detail__meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.notice-detail__time,
+.notice-detail__desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--el-text-color-secondary);
+}
+
+.notice-detail__desc {
+  margin: 8px 0 0;
+}
+
+.notice-detail__body {
+  max-height: min(62vh, 640px);
+  overflow: auto;
+}
+
+.notice-detail__body :deep(table) {
+  width: 100% !important;
+  min-width: 100%;
+  table-layout: auto !important;
+}
+
+.notice-detail__body :deep(col) {
+  width: auto !important;
+}
+
+.notice-detail__body :deep(th),
+.notice-detail__body :deep(td) {
+  width: auto !important;
+  min-width: 96px;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+
+.notice-detail__body :deep(img) {
+  max-width: 100%;
 }
 </style>

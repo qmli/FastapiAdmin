@@ -7,21 +7,21 @@ lastUpdated: true
 
 ## Project Background
 
-FastApiAdmin was born from a recurring pain in enterprise admin development: under the front-end/back-end separation architecture, even a simple CRUD page requires touching multiple directories, files, and technology stacks. The development experience is fragmented, and collaboration costs are high.
+OrientaisapiAdmin was born from a recurring pain in enterprise admin development: under the front-end/back-end separation architecture, even a simple CRUD page requires touching multiple directories, files, and technology stacks. The development experience is fragmented, and collaboration costs are high.
 
 Traditional admin solutions (like Django Admin) are limited in functionality and hard to customize. Pure front-end templates (like AdminLTE, Ant Design Pro) lack backend support, requiring you to build the API layer from scratch. The market was missing a **truly out-of-the-box, full-stack, AI-capable** enterprise admin platform.
 
-FastApiAdmin's mission: spin up a working MVP in 15-30 minutes; routine CRUD is auto-generated so the team can focus on what makes the product unique.
+OrientaisapiAdmin's mission: spin up a working MVP in 15-30 minutes; routine CRUD is auto-generated so the team can focus on what makes the product unique.
 
 ## Technical Philosophy
 
 ### ⚡ Full-Stack Async + High Performance
 
-The backend uses FastAPI's native async/await architecture with Pydantic v2 auto-type validation and Redis caching for system performance from the ground up. The frontend is built with Vue3 + TypeScript for type-safe, component-driven development.
+The backend uses Orientaisapi's native async/await architecture with Pydantic v2 auto-type validation and Redis caching for system performance from the ground up. The frontend is built with Vue3 + TypeScript for type-safe, component-driven development.
 
 ### 🧩 Vertical Slice Architecture
 
-Instead of traditional layered architecture (Controller → Service → DAO), FastApiAdmin organizes code by business domain using Vertical Slice. Each module contains its own Controller, Service, Model, and Schema — zero coupling between modules. Multiple developers can work in parallel without conflicts, and extracting a module into a microservice is as simple as moving one directory.
+Instead of traditional layered architecture (Controller → Service → DAO), OrientaisapiAdmin organizes code by business domain using Vertical Slice. Each module contains its own Controller, Service, Model, and Schema — zero coupling between modules. Multiple developers can work in parallel without conflicts, and extracting a module into a microservice is as simple as moving one directory.
 
 ### 🤖 AI-Powered Development
 
@@ -45,7 +45,7 @@ Starting from v2.0, the AI Code Generator allows you to select a database table 
 
 **v1.0 (2024-08)** — Initial open-source release: Flask backend + Vue2 + Element UI monolithic architecture, with 12 core business modules built in.
 
-**v2.0 (2025-02)** — Migrated backend from Flask to FastAPI async + Pydantic, fully decoupled frontend and backend, SQLAlchemy 2.0 + Alembic, Docker multi-stage build.
+**v2.0 (2025-02)** — Migrated backend from Flask to Orientaisapi async + Pydantic, fully decoupled frontend and backend, SQLAlchemy 2.0 + Alembic, Docker multi-stage build.
 
 **v2.1 (2025-06)** — Frontend rewritten from Vue2 to Vue3 + TypeScript + Element Plus + Vite, complete engineering toolchain.
 
@@ -68,7 +68,7 @@ Starting from v2.0, the AI Code Generator allows you to select a database table 
 
 ## Roadmap
 
-FastApiAdmin will continue to invest in:
+OrientaisapiAdmin will continue to invest in:
 
 - **Deep AI Integration** — From code generation to intelligent testing, auto deployment, smart ops
 - **Low-Code Capabilities** — Visual form designer, workflow orchestration, report configuration
@@ -81,7 +81,7 @@ We are an open-source team dedicated to building high-quality developer tools an
 
 ### Core Members
 
-- **[@fastapiadmin](https://gitee.com/fastapiadmin)** — Project founder, enterprise system architecture
+- **[@OrientaisapiAdmin](https://gitee.com/OrientaisapiAdmin)** — Project founder, enterprise system architecture
 
 ### Special Thanks
 
@@ -98,8 +98,8 @@ Want to contribute? Feel free to participate via GitHub Issues or PRs.
 
 | Platform | Link |
 |----------|------|
-| GitHub | [FastApiAdmin](https://github.com/fastapiadmin/FastApiAdmin) |
-| Gitee | [FastApiAdmin](https://gitee.com/fastapiadmin/FastApiAdmin) |
-| GitCode | [FastApiAdmin](https://gitcode.com/qq_36002987/FastApiAdmin) |
+| GitHub | [OrientaisapiAdmin](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin) |
+| Gitee | [OrientaisapiAdmin](https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin) |
+| GitCode | [OrientaisapiAdmin](https://gitcode.com/qq_36002987/OrientaisapiAdmin) |
 
-If FastApiAdmin helps you, feel free to follow and support the project's development ❤️
+If OrientaisapiAdmin helps you, feel free to follow and support the project's development ❤️

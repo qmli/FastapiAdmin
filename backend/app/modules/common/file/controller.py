@@ -1,15 +1,16 @@
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Body, File, Form, Query, Request, Security, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from Orientaisapi import APIRouter, BackgroundTasks, Body, File, Form, Query, Request, Security, UploadFile
+from Orientaisapi.responses import FileResponse, JSONResponse
 
 from app.common.response import ResponseSchema, SuccessResponse, UploadFileResponse
-from app.core.base_schema import UploadResponseSchema
+from app.core.base_schema import AuthSchema, UploadResponseSchema
 from app.core.dependencies import AuthPermission
 from app.core.router_class import OperationLogRoute
 from app.utils.upload_util import UploadUtil
 
+from .schema import ChunkUploadCompleteSchema, ChunkUploadInitOutSchema, ChunkUploadInitSchema
 from .service import FileService
 
 FileRouter = APIRouter(route_class=OperationLogRoute, prefix="/file", tags=["文件管理"])
@@ -30,6 +31,54 @@ async def upload_controller(
         file=file,
         upload_type=upload_type or "file",
         target_path=target_path,
+    )
+    return SuccessResponse(data=result, msg="上传文件成功")
+
+
+@FileRouter.post(
+    "/upload/chunk/init",
+    summary="创建分片上传",
+    response_model=ResponseSchema[ChunkUploadInitOutSchema],
+)
+async def chunk_upload_init_controller(
+    data: ChunkUploadInitSchema,
+    auth: Annotated[AuthSchema, Security(AuthPermission(["module_common:file:upload"]))],
+) -> JSONResponse:
+    result = FileService.init_chunk_upload(
+        user_id=auth.user.id,
+        filename=data.filename,
+        file_size=data.file_size,
+        upload_type=data.upload_type,
+        target_path=data.target_path,
+    )
+    return SuccessResponse(data=result, msg="上传任务已创建")
+
+
+@FileRouter.post("/upload/chunk", summary="上传分片")
+async def chunk_upload_part_controller(
+    auth: Annotated[AuthSchema, Security(AuthPermission(["module_common:file:upload"]))],
+    file: Annotated[UploadFile, File(description="文件分片")],
+    upload_id: Annotated[str, Form(description="上传任务 ID")],
+    index: Annotated[int, Form(description="分片序号，从 0 开始")],
+) -> JSONResponse:
+    await FileService.save_chunk(user_id=auth.user.id, upload_id=upload_id, index=index, file=file)
+    return SuccessResponse(data={"upload_id": upload_id, "index": index}, msg="分片上传成功")
+
+
+@FileRouter.post(
+    "/upload/chunk/complete",
+    summary="合并分片",
+    response_model=ResponseSchema[UploadResponseSchema],
+)
+async def chunk_upload_complete_controller(
+    data: ChunkUploadCompleteSchema,
+    request: Request,
+    auth: Annotated[AuthSchema, Security(AuthPermission(["module_common:file:upload"]))],
+) -> JSONResponse:
+    result = await FileService.complete_chunk_upload(
+        user_id=auth.user.id,
+        upload_id=data.upload_id,
+        base_url=str(request.base_url),
     )
     return SuccessResponse(data=result, msg="上传文件成功")
 

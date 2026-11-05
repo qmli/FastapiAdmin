@@ -1,17 +1,17 @@
 ---
 layout: doc
 title: 后端开发指南
-description: FastApiAdmin 后端开发指南,涵盖 FastAPI 路由、SQLAlchemy 2.0 ORM、Alembic 迁移、Redis 缓存、APScheduler 定时任务、日期序列化约定等核心模块使用方法。
+description: OrientaisapiAdmin 后端开发指南,涵盖 Orientaisapi 路由、SQLAlchemy 2.0 ORM、Alembic 迁移、Redis 缓存、APScheduler 定时任务、日期序列化约定等核心模块使用方法。
 outline: "deep"
 ---
 
-> 目录结构、迁移命令、日期序列化约定等详细说明见 [backend/README.md](https://github.com/fastapiadmin/FastapiAdmin/blob/master/backend/README.md)。
+> 目录结构、迁移命令、日期序列化约定等详细说明见 [backend/README.md](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/backend/README.md)。
 
 ## 技术栈
 
 | 技术 | 说明 |
 |------|------|
-| FastAPI 0.115+ | 现代异步 Web 框架 |
+| Orientaisapi 0.115+ | 现代异步 Web 框架 |
 | SQLAlchemy 2.0 | ORM 框架 |
 | Alembic 1.15+ | 数据库迁移工具 |
 | Pydantic 2.x | 数据验证与序列化 |
@@ -56,7 +56,7 @@ modules/<模块>/<子域>/
 └── param.py         # 请求参数
 ```
 
-> 关于分包理念（按业务竖切 vs 按技术层次分包）的讨论见 [根目录 README](https://github.com/fastapiadmin/FastapiAdmin/blob/master/README.md#packaging-philosophy)。
+> 关于分包理念（按业务竖切 vs 按技术层次分包）的讨论见 [根目录 README](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/README.md#packaging-philosophy)。
 
 ## 快速开始
 
@@ -114,8 +114,8 @@ python main.py upgrade --env=dev
 ### 控制器示例
 
 ```python
-from fastapi import APIRouter, Depends, Path
-from fastapi.responses import JSONResponse
+from Orientaisapi import APIRouter, Depends, Path
+from Orientaisapi.responses import JSONResponse
 
 from app.common.response import SuccessResponse
 from app.core.router_class import OperationLogRoute

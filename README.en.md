@@ -2,31 +2,31 @@
      <p align="center">
           <img src="./frontend/web/public/logo.png" width="150" height="150" alt="logo" />
      </p>
-     <h1>FastApiAdmin <sup style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.4em; vertical-align: super; margin-left: 5px;">v3.0.0</sup></h1>
+     <h1>OrientaisapiAdmin <sup style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.4em; vertical-align: super; margin-left: 5px;">v3.0.0</sup></h1>
      <h3>🚀 Exceptional Code Quality, Production-Ready Admin Dashboard in 5 Minutes</h3>
-     <p>Full-stack rapid development platform powered by <b>FastAPI + Vue3 + TypeScript</b>. Production-ready admin, out of the box.</p>
+     <p>Full-stack rapid development platform powered by <b>Orientaisapi + Vue3 + TypeScript</b>. Production-ready admin, out of the box.</p>
      <p align="center">
-          <a href="https://github.com/fastapiadmin/FastapiAdmin.git" target="_blank">
-               <img src="https://img.shields.io/github/stars/fastapiadmin/FastapiAdmin?style=social" alt="GitHub Stars">
+          <a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git" target="_blank">
+               <img src="https://img.shields.io/github/stars/OrientaisapiAdmin/OrientaisapiAdmin?style=social" alt="GitHub Stars">
           </a>
-          <a href="https://github.com/fastapiadmin/FastapiAdmin/forks" target="_blank">
-               <img src="https://img.shields.io/github/forks/fastapiadmin/FastapiAdmin?style=social" alt="GitHub Forks">
+          <a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/forks" target="_blank">
+               <img src="https://img.shields.io/github/forks/OrientaisapiAdmin/OrientaisapiAdmin?style=social" alt="GitHub Forks">
           </a>
-          <a href="https://gitee.com/fastapiadmin/FastapiAdmin.git" target="_blank">
-               <img src="https://gitee.com/fastapiadmin/FastapiAdmin/badge/star.svg?theme=dark" alt="Gitee Stars">
+          <a href="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git" target="_blank">
+               <img src="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/badge/star.svg?theme=dark" alt="Gitee Stars">
           </a>
-          <a href="https://gitee.com/fastapiadmin/FastapiAdmin.git" target="_blank">
-               <img src="https://gitee.com/fastapiadmin/FastapiAdmin/badge/fork.svg?theme=dark" alt="Gitee Forks">
+          <a href="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git" target="_blank">
+               <img src="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/badge/fork.svg?theme=dark" alt="Gitee Forks">
           </a>
-          <a href="https://atomgit.com/fastapiadmin/FastapiAdmin" target="_blank">
-               <img src="https://atomgit.com/fastapiadmin/FastapiAdmin/star/badge.svg" alt="AtomGit G-Star">
+          <a href="https://atomgit.com/OrientaisapiAdmin/OrientaisapiAdmin" target="_blank">
+               <img src="https://atomgit.com/OrientaisapiAdmin/OrientaisapiAdmin/star/badge.svg" alt="AtomGit G-Star">
           </a>
           <br>
-          <a href="https://gitee.com/fastapiadmin/FastapiAdmin/blob/master/LICENSE" target="_blank">
+          <a href="https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/LICENSE" target="_blank">
                <img src="https://img.shields.io/badge/License-MIT-orange" alt="License">
           </a>
-          <a href="https://github.com/fastapiadmin/FastapiAdmin/commits" target="_blank">
-               <img src="https://img.shields.io/github/commit-activity/m/fastapiadmin/FastapiAdmin?style=flat&label=commits" alt="Commit Activity">
+          <a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/commits" target="_blank">
+               <img src="https://img.shields.io/github/commit-activity/m/OrientaisapiAdmin/OrientaisapiAdmin?style=flat&label=commits" alt="Commit Activity">
           </a>
           <img src="https://img.shields.io/badge/Python-≥3.12-blue">
           <img src="https://img.shields.io/badge/NodeJS-≥20.0-blue">
@@ -44,30 +44,30 @@ English | [简体中文](./README.md)
 
 ![Dashboard](frontend/web/public/dashboard.png)
 
-## 💡 Why FastapiAdmin?
+## 💡 Why OrientaisapiAdmin?
 
-| You Need | FastapiAdmin | Django Admin | Frontend-Only |
+| You Need | OrientaisapiAdmin | Django Admin | Frontend-Only |
 |----------|:-----------:|:-----------:|:-------------:|
 | 🎯 **Ready-to-use** admin system | ✅ | ⚠️ Limited | ❌ UI only |
-| ⚡ **FastAPI async** high-performance backend | ✅ | ❌ Sync-first | ❌ No backend |
+| ⚡ **Orientaisapi async** high-performance backend | ✅ | ❌ Sync-first | ❌ No backend |
 | 🔐 **RBAC** menu/button/data level permissions | ✅ | ❌ Basic | ❌ |
 | 🤖 **Code generator** (table → full CRUD) | ✅ | ❌ | ❌ |
 | 🐳 **Docker** one-click deploy (Nginx + SSL) | ✅ | ❌ | ❌ |
 
-> 👉 Full comparison: [Why FastapiAdmin?](https://service.fastapiadmin.com/en/guide/why)
+> 👉 Full comparison: [Why OrientaisapiAdmin?](https://service.OrientaisapiAdmin.com/en/guide/why)
 
 ## 🍪 Live Demo
 
 | | URL | Account |
 |---|-----|---------|
-| 💻 Web | [service.fastapiadmin.com/web](https://service.fastapiadmin.com/web) | `admin` / `123456` |
-| 📖 Official Docs | [service.fastapiadmin.com](https://service.fastapiadmin.com) | No login |
+| 💻 Web | [service.OrientaisapiAdmin.com/web](https://service.OrientaisapiAdmin.com/web) | `admin` / `123456` |
+| 📖 Official Docs | [service.OrientaisapiAdmin.com](https://service.OrientaisapiAdmin.com) | No login |
 
 ## 🚀 5-Minute Quick Start
 
 ```bash
 # 1. Clone
-git clone https://github.com/fastapiadmin/FastapiAdmin.git
+git clone https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 
 # 2. Configure environments
 cp backend/env/.env.example backend/env/.env.dev
@@ -99,8 +99,8 @@ cp docker/.env.example docker/.env    # Fill in MySQL / Redis passwords
 ## 📦 Structure
 
 ```
-FastapiAdmin/            # Monorepo full-stack project
-├─ backend/              # FastAPI backend (Pydantic 2.0 + SQLAlchemy + Alembic)
+OrientaisapiAdmin/            # Monorepo full-stack project
+├─ backend/              # Orientaisapi backend (Pydantic 2.0 + SQLAlchemy + Alembic)
 ├─ frontend/
 │   ├── web/             # Vue3 Web (Element Plus + TypeScript)
 │   └── docs/            # VitePress documentation
@@ -157,12 +157,12 @@ ENABLED_MODULES = ["generator", "task", "storage"]
 
 ## 📖 Documentation
 
-- 🌐 [Official Docs](https://service.fastapiadmin.com) — Full guides, architecture, custom development
+- 🌐 [Official Docs](https://service.OrientaisapiAdmin.com) — Full guides, architecture, custom development
 - 📁 Sub-project READMEs: [backend](backend/README.md) · [web](frontend/web/README.md) · [Docker](docker/README.md)
 
 ## 🤝 Contributing
 
-Issues and PRs are welcome! See [Contributing Guide](https://service.fastapiadmin.com/en/about/contributing).
+Issues and PRs are welcome! See [Contributing Guide](https://service.OrientaisapiAdmin.com/en/about/contributing).
 
 ## 👥 Community
 
@@ -173,20 +173,20 @@ Issues and PRs are welcome! See [Contributing Guide](https://service.fastapiadmi
 
 ## ⭐ Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=fastapiadmin/FastapiAdmin&type=Date)](https://star-history.com/#fastapiadmin/FastapiAdmin&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=OrientaisapiAdmin/OrientaisapiAdmin&type=Date)](https://star-history.com/#OrientaisapiAdmin/OrientaisapiAdmin&Date)
 
 ## 👥 Contributors
 
-> Thank you to all contributors who have contributed code to FastapiAdmin.
+> Thank you to all contributors who have contributed code to OrientaisapiAdmin.
 
-<a href="https://github.com/fastapiadmin/FastapiAdmin/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=fastapiadmin/FastapiAdmin"/>
+<a href="https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=OrientaisapiAdmin/OrientaisapiAdmin"/>
 </a>
 
 ## 🙏 Acknowledgments
 
 > If you find this project useful, please give it a ⭐️ Star!
 
-- Backend: [FastAPI](https://fastapi.tiangolo.com/) · [Pydantic](https://docs.pydantic.dev/) · [SQLAlchemy](https://www.sqlalchemy.org/) · [APScheduler](https://github.com/agronholm/apscheduler)
+- Backend: [Orientaisapi](https://Orientaisapi.tiangolo.com/) · [Pydantic](https://docs.pydantic.dev/) · [SQLAlchemy](https://www.sqlalchemy.org/) · [APScheduler](https://github.com/agronholm/apscheduler)
 - Frontend: [Vue3](https://vuejs.org/) · [TypeScript](https://www.typescriptlang.org/) · [Vite](https://vitejs.dev/) · [Element Plus](https://element-plus.org/)
 - AI: [Agno](https://github.com/agno-agi/agno)

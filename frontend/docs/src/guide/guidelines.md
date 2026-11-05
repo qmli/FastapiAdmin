@@ -2,12 +2,12 @@
 layout: doc
 outline: "deep"
 title: 开发规范
-description: FastApiAdmin 团队开发规范,涵盖代码风格、Git 提交规范、命名约定、测试要求、Code Review 标准与项目协作流程。
+description: OrientaisapiAdmin 团队开发规范,涵盖代码风格、Git 提交规范、命名约定、测试要求、Code Review 标准与项目协作流程。
 ---
 
 ## 📚规范概述
 
-为了保证项目代码的一致性、可读性和可维护性，FastApiAdmin 项目制定了以下开发规范。所有参与项目开发的开发者都应该遵循这些规范。
+为了保证项目代码的一致性、可读性和可维护性，OrientaisapiAdmin 项目制定了以下开发规范。所有参与项目开发的开发者都应该遵循这些规范。
 
 ## 🎨前端开发规范
 
@@ -154,9 +154,9 @@ description: FastApiAdmin 团队开发规范,涵盖代码风格、Git 提交规�
 - 方法之间空一行
 - 导入语句按标准库、第三方库、本地库分组
 
-#### 1.2 FastAPI 规范
+#### 1.2 Orientaisapi 规范
 
-- 使用 FastAPI 装饰器定义路由
+- 使用 Orientaisapi 装饰器定义路由
 - 使用 Pydantic 模型定义请求和响应数据
 - 使用依赖注入处理认证和权限
 - 使用路径参数和查询参数
@@ -377,7 +377,7 @@ docs: 更新开发文档
 
 - [TypeScript 官方文档](https://www.typescriptlang.org/docs/)
 - [Vue 官方文档](https://vuejs.org/docs/)
-- [FastAPI 官方文档](https://fastapi.tiangolo.com/)
+- [Orientaisapi 官方文档](https://Orientaisapi.tiangolo.com/)
 - [SQLAlchemy 官方文档](https://docs.sqlalchemy.org/)
 - [PEP 8 代码风格指南](https://peps.python.org/pep-0008/)
 - [Conventional Commits](https://www.conventionalcommits.org/)
@@ -390,5 +390,5 @@ docs: 更新开发文档
 
 ## 📄许可协议
 
-本开发规范文档采用 MIT 许可协议，与 FastApiAdmin 项目保持一致。
+本开发规范文档采用 MIT 许可协议，与 OrientaisapiAdmin 项目保持一致。
 

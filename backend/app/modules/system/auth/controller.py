@@ -1,8 +1,8 @@
 import base64
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Body, Depends, Request
-from fastapi.responses import JSONResponse
+from Orientaisapi import APIRouter, Body, Depends, Request
+from Orientaisapi.responses import JSONResponse
 from redis.asyncio.client import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,7 +12,7 @@ from app.core.base_schema import JWTOutSchema
 from app.core.dependencies import db_getter, get_current_user, redis_getter
 from app.core.logger import logger
 from app.core.router_class import OperationLogRoute
-from app.core.security import CustomOAuth2PasswordRequestForm
+from app.core.security import CustomOAuth2PasswordRequestForm, OAuth2Schema
 
 from .schema import (
     CaptchaOutSchema,
@@ -81,9 +81,14 @@ async def slider_complete_controller(
 @AuthRouter.post("/logout", summary="退出登录", response_model=ResponseSchema[None], dependencies=[Depends(get_current_user)])
 async def logout_controller(
     redis: Annotated[Redis, Depends(redis_getter)],
-    payload: Annotated[str, Body(description="退出登录参数")],
+    token: Annotated[str, Depends(OAuth2Schema)],
 ) -> JSONResponse:
-    if await LoginService.logout(redis=redis, token=payload):
+    """退出当前登录会话。
+
+    令牌与登录校验共用同一套 OAuth2 解析结果，不再自行切 Authorization，
+    也不从请求体接收，避免访问令牌写入操作日志。
+    """
+    if await LoginService.logout(redis=redis, token=token):
         logger.info("退出成功")
         return SuccessResponse(msg="退出成功")
     return ErrorResponse(msg="退出失败")

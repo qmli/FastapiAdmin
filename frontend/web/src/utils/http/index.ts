@@ -5,7 +5,6 @@
 import axios, {
   type AxiosError,
   type AxiosInstance,
-  type AxiosRequestConfig,
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from "axios";
@@ -22,10 +21,16 @@ import { ResultEnum } from "@/enums/api/result.enum";
 /** 跳过鉴权标记：接口 headers.Authorization 设为该值时不带 token 请求 */
 export const NO_AUTH_FLAG = "no-auth";
 
-export interface ExtendedRequestConfig extends AxiosRequestConfig {
-  skipAuth?: boolean;
-  showSuccessMessage?: boolean;
-  showErrorMessage?: boolean;
+/** 业务字段合并进 Axios 配置，调用方可以直接写在 request 的 config 上。 */
+declare module "axios" {
+  export interface AxiosRequestConfig {
+    /** 为 true 时不附带访问令牌 */
+    skipAuth?: boolean;
+    /** 为 false 时成功响应不弹出成功提示 */
+    showSuccessMessage?: boolean;
+    /** 为 false 时业务失败不弹出错误提示 */
+    showErrorMessage?: boolean;
+  }
 }
 
 // --- 语义状态码与 HttpError ----------------------------------------------------
@@ -253,9 +258,8 @@ request.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const accessToken = Auth.getAccessToken();
     const auth = config.headers.Authorization;
-    const extConfig = config as ExtendedRequestConfig;
 
-    if (auth === NO_AUTH_FLAG || extConfig.skipAuth) {
+    if (auth === NO_AUTH_FLAG || config.skipAuth) {
       delete config.headers.Authorization;
       return config;
     }
@@ -296,10 +300,9 @@ request.interceptors.response.use(
     }
 
     const data = response.data;
-    const extConfig = response.config as ExtendedRequestConfig;
 
     if (data.code !== ResultEnum.SUCCESS) {
-      if (extConfig.showErrorMessage !== false) {
+      if (response.config.showErrorMessage !== false) {
         ElMessage.error(data.msg || $t("httpMsg.requestFailed"));
       }
       return Promise.reject(response);
@@ -310,7 +313,7 @@ request.interceptors.response.use(
       !response.config.url?.includes("login") &&
       !response.config.url?.includes("logout")
     ) {
-      if (extConfig.showSuccessMessage !== false && data.msg) {
+      if (response.config.showSuccessMessage !== false && data.msg) {
         ElMessage.success(data.msg);
       }
     }

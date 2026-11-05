@@ -20,7 +20,7 @@ from app.config.setting import settings
 from app.core.logger import logger
 
 # HKDF 域分隔：与 SECRET_KEY 用于其它目的时派生出不同密钥
-_INFO = b"fastapiadmin:data-encryption:v1"
+_INFO = b"OrientaisapiAdmin:data-encryption:v1"
 # Fernet token 首字节为版本 0x80，url-safe base64 编码后固定以 "gAAAAA" 开头
 _TOKEN_PREFIX = "gAAAAA"
 

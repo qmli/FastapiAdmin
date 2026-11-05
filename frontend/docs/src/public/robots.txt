@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/
 
-Sitemap: https://service.fastapiadmin.com/sitemap.xml
+Sitemap: https://service.OrientaisapiAdmin.com/sitemap.xml

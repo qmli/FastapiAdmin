@@ -1,9 +1,9 @@
 from datetime import datetime
 
 import jwt
-from fastapi import Form, Request
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from fastapi.security.utils import get_authorization_scheme_param
+from Orientaisapi import Form, Request
+from Orientaisapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from Orientaisapi.security.utils import get_authorization_scheme_param
 
 from app.common.enums import RET
 from app.config.setting import settings
@@ -34,7 +34,7 @@ class CustomOAuth2PasswordBearer(OAuth2PasswordBearer):
         """重写认证方法,校验token
 
         参数:
-        - request (Request): FastAPI请求对象。
+        - request (Request): Orientaisapi请求对象。
 
         返回:
         - str | None: 校验通过的token,如果校验失败则返回None。

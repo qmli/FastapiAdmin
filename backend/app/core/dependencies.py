@@ -3,7 +3,7 @@ from collections.abc import AsyncGenerator
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import Depends, Request, WebSocket
+from Orientaisapi import Depends, Request, WebSocket
 from redis.asyncio.client import Redis
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession

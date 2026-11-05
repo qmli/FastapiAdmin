@@ -16,8 +16,7 @@
   },
   "manualPage": {
     "title": "User manual",
-    "intro": "Watch the walkthrough video and browse the built-in checklist mapped to implemented UI and permission codes (coverage / completeness, not a quality score). Replace the demo video URL with your own CDN in production.",
-    "videoTab": "Video",
+    "intro": "Browse the built-in checklist mapped to implemented UI and permission codes (coverage / completeness, not a quality score).",
     "manualTab": "Acceptance checklist",
     "widgetsTab": "Widgets",
     "widgetsTitle": "Component showcase",
@@ -25,7 +24,6 @@
     "widgetsMarkdown": "Markdown renderer",
     "widgetsComment": "Comment widget",
     "widgetsECharts": "ECharts wrapper",
-    "videoHint": "Pause, change speed, or go fullscreen anytime.",
     "manualHint": "Use the TOC, filter, and anchors. “Functional completeness” items mirror implemented search bars, toolbars, row actions, and dialogs for gap checking."
   },
   "topBar": {
@@ -312,7 +310,17 @@
     "bar": ["Notice", "Message", "Todo"],
     "empty": "No notifications",
     "text": ["No"],
-    "viewAll": "View all"
+    "viewAll": "View all",
+    "detail": "Notice details",
+    "read": "Read",
+    "fieldTitle": "Title",
+    "fieldType": "Type",
+    "fieldTime": "Time",
+    "fieldDesc": "Description",
+    "fieldContent": "Content",
+    "emptyContent": "No content",
+    "typeNotice": "Notice",
+    "typeAnnounce": "Announcement"
   },
   "worktab": {
     "scrollLeft": "Scroll tabs left",
@@ -551,7 +559,6 @@
       "workplace": "Workplace",
       "analysis": "Analysis",
       "visualization": "3D Visualization",
-      "pricing": "Pricing",
       "tutorial": "User manual"
     },
     "article": {

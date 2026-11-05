@@ -34,11 +34,11 @@ const AuthAPI = {
     });
   },
 
-  logout(body: string) {
+  /** 退出当前登录会话（令牌由请求头携带，不放入请求体） */
+  logout() {
     return request<ApiResponse>({
       url: `${API_PATH}/logout`,
       method: "post",
-      data: body,
     });
   },
 

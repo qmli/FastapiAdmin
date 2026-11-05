@@ -2,9 +2,9 @@ import asyncio
 from collections.abc import AsyncGenerator
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse
-from fastapi.sse import EventSourceResponse, ServerSentEvent
+from Orientaisapi import APIRouter, Depends, Request
+from Orientaisapi.responses import JSONResponse
+from Orientaisapi.sse import EventSourceResponse, ServerSentEvent
 
 from app.common.response import ResponseSchema, SuccessResponse
 from app.config.setting import Settings, get_settings
@@ -35,7 +35,7 @@ async def health_stream_controller(
     redis: Any | None = getattr(request.app.state, "redis", None)
     while True:
         info = await HealthService.collect(redis)
-        # raw_data 原样发送；用 data= 会被 fastapi.sse 再 JSON 编码一次，前端需二次解析
+        # raw_data 原样发送；用 data= 会被 Orientaisapi.sse 再 JSON 编码一次，前端需二次解析
         logger.debug(
             "健康检查 SSE 推送: DB={} Redis={}",
             "正常" if info.db_status == 1 else "异常",

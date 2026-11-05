@@ -363,8 +363,9 @@ const bodyCloseNotice = (e: any): void => {
   // 检查是否点击了通知按钮或通知面板内部
   const isNoticeButton = target.closest(".notice-button");
   const isNoticePanel = target.closest(".fa-notification-panel");
+  const isNoticeDetail = target.closest(".fa-notice-detail");
 
-  if (!isNoticeButton && !isNoticePanel) {
+  if (!isNoticeButton && !isNoticePanel && !isNoticeDetail) {
     showNotice.value = false;
   }
 };

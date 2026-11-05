@@ -1,17 +1,17 @@
 ---
 layout: doc
-title: Why Choose FastApiAdmin?
-description: Why FastApiAdmin? Comparison with other admin frameworks — async backend, full-stack fusion.
+title: Why Choose OrientaisapiAdmin?
+description: Why OrientaisapiAdmin? Comparison with other admin frameworks — async backend, full-stack fusion.
 outline: "deep"
 ---
 
-If you're evaluating a rapid development platform for admin/dashboard systems, here's how FastApiAdmin compares.
+If you're evaluating a rapid development platform for admin/dashboard systems, here's how OrientaisapiAdmin compares.
 
 ## How We Compare
 
-| Dimension | FastApiAdmin | Django Admin / Flask-Admin | Frontend-only Templates |
+| Dimension | OrientaisapiAdmin | Django Admin / Flask-Admin | Frontend-only Templates |
 |-----------|-------------|---------------------------|------------------------|
-| **Backend** | FastAPI async, Pydantic type-safe | Django/Flask sync-first | None, build yourself |
+| **Backend** | Orientaisapi async, Pydantic type-safe | Django/Flask sync-first | None, build yourself |
 | **Frontend** | Vue3 + TypeScript + Element Plus, ready-to-use | Jinja templates | Vue3 + Element Plus |
 | **Code Generator** | Built-in, DB table → full CRUD | Extra plugins needed | None |
 | **Deployment** | Docker Compose one-click, Nginx + SSL included | Manual setup | Manual setup |
@@ -20,9 +20,9 @@ If you're evaluating a rapid development platform for admin/dashboard systems, h
 
 ## Technology Rationale
 
-### Why FastAPI over Django/Flask?
+### Why Orientaisapi over Django/Flask?
 
-| Feature | FastAPI | Django | Flask |
+| Feature | Orientaisapi | Django | Flask |
 |---------|---------|--------|-------|
 | Async native | ✅ Built-in async/await | ⚠️ 3.1+ partial | ❌ Extensions needed |
 | Auto API docs | ✅ Swagger + Redoc auto-generated | ❌ drf-spectacular needed | ❌ Plugins needed |
@@ -30,7 +30,7 @@ If you're evaluating a rapid development platform for admin/dashboard systems, h
 | Performance | ~30k req/s | ~10k req/s | ~15k req/s |
 | Learning curve | Moderate | Steep | Gentle |
 
-FastAPI's **auto type validation + auto docs + async performance** is a combo advantage — you don't trade speed for developer experience.
+Orientaisapi's **auto type validation + auto docs + async performance** is a combo advantage — you don't trade speed for developer experience.
 
 ### Why Vue3 over React?
 
@@ -70,9 +70,9 @@ We chose vertical slicing to **prioritize team parallelism and decoupling**. For
 
 ## What You Get Out of the Box
 
-Features FastApiAdmin provides that raw frameworks or frontend-only templates **don't**:
+Features OrientaisapiAdmin provides that raw frameworks or frontend-only templates **don't**:
 
-| Feature | FastApiAdmin | Django Admin | Frontend Template |
+| Feature | OrientaisapiAdmin | Django Admin | Frontend Template |
 |---------|:-----------:|:-----------:|:-----------------:|
 | RBAC (menu/button/data level) | ✅ | ⚠️ Basic | ❌ |
 | Code generator (table → CRUD) | ✅ | ❌ | ❌ |
@@ -83,8 +83,8 @@ Features FastApiAdmin provides that raw frameworks or frontend-only templates **
 
 ## Summary
 
-FastApiAdmin is the **best fit** if you need:
-- ✅ Python stack, want FastAPI's async performance
+OrientaisapiAdmin is the **best fit** if you need:
+- ✅ Python stack, want Orientaisapi's async performance
 - ✅ Vue3 frontend team, need production-ready admin template
 - ✅ Don't want to build RBAC, logging, monitoring from scratch
 - ✅ Multi-developer, need low coupling between modules
@@ -100,8 +100,8 @@ If you've decided to give it a try, follow this path:
 | 3 | [Frontend Guide](/en/guide/frontend) | 15 min | Add your first page |
 | 4 | [Deployment Guide](/en/guide/deployment) | 20 min | Push from local to production |
 
-Or just [clone the repo](https://github.com/fastapiadmin/FastApiAdmin) and explore the code alongside the docs.
+Or just [clone the repo](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin) and explore the code alongside the docs.
 
 ::: tip Stuck somewhere?
-[Common Issues](/en/guide/why#common-issues)  ·  [GitHub Issues](https://github.com/fastapiadmin/FastApiAdmin/issues)  ·  [Gitee Issues](https://gitee.com/fastapiadmin/FastapiAdmin/issues)
+[Common Issues](/en/guide/why#common-issues)  ·  [GitHub Issues](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/issues)  ·  [Gitee Issues](https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/issues)
 :::

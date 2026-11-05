@@ -12,7 +12,7 @@ import asyncio
 
 from alembic import command
 from alembic.config import Config
-from fastapi.testclient import TestClient
+from Orientaisapi.testclient import TestClient
 
 from app.config.path_conf import ALEMBIC_VERSION_DIR, BASE_DIR
 

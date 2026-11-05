@@ -6,7 +6,7 @@ const zhGuideSidebar = [
     text: '快速开始',
     items: [
       { text: '项目概述', link: '/guide/overview' },
-      { text: '为什么选择 FastApiAdmin？', link: '/guide/why' },
+      { text: '为什么选择 OrientaisapiAdmin？', link: '/guide/why' },
       { text: '快速开始', link: '/guide/start' },
     ],
   },
@@ -33,7 +33,7 @@ const enGuideSidebar = [
     text: 'Getting Started',
     items: [
       { text: 'Project Overview', link: '/en/guide/overview' },
-      { text: 'Why FastApiAdmin?', link: '/en/guide/why' },
+      { text: 'Why OrientaisapiAdmin?', link: '/en/guide/why' },
       { text: 'Quick Start', link: '/en/guide/start' },
     ],
   },
@@ -57,8 +57,8 @@ const enGuideSidebar = [
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   base: '/',
-  title: 'FastApiAdmin',
-  description: '基于 FastAPI + Vue3 + TypeScript 构建的企业级中后台解决方案,AI 驱动的全栈开发平台。',
+  title: 'OrientaisapiAdmin',
+  description: '基于 Orientaisapi + Vue3 + TypeScript 构建的企业级中后台解决方案,AI 驱动的全栈开发平台。',
   srcDir: 'src',
   outDir: 'dist',
   lang: 'zh-CN',
@@ -112,7 +112,7 @@ export default defineConfig({
             text: '快速开始',
             items: [
               { text: '项目概述', link: '/guide/overview' },
-              { text: '为什么选择 FastApiAdmin？', link: '/guide/why' },
+              { text: '为什么选择 OrientaisapiAdmin？', link: '/guide/why' },
               { text: '快速开始', link: '/guide/start' },
             ],
           },
@@ -138,8 +138,8 @@ export default defineConfig({
           '/guide/': zhGuideSidebar,
         },
         socialLinks: [
-          { icon: 'github', link: 'https://github.com/fastapiadmin/FastapiAdmin' },
-          { icon: 'gitee', link: 'https://gitee.com/fastapiadmin/FastapiAdmin'},
+          { icon: 'github', link: 'https://github.com/OrientaisapiAdmin/OrientaisapiAdmin' },
+          { icon: 'gitee', link: 'https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin'},
         ],
         outline: {
             level: [2, 3],
@@ -172,7 +172,7 @@ export default defineConfig({
             text: 'Quick Start',
             items: [
               { text: 'Project Overview', link: '/en/guide/overview' },
-              { text: 'Why FastApiAdmin?', link: '/en/guide/why' },
+              { text: 'Why OrientaisapiAdmin?', link: '/en/guide/why' },
               { text: 'Quick Start', link: '/en/guide/start' },
             ],
           },
@@ -198,8 +198,8 @@ export default defineConfig({
           '/en/guide/': enGuideSidebar,
         },
         socialLinks: [
-          { icon: 'github', link: 'https://github.com/fastapiadmin/FastapiAdmin' },
-          { icon: 'gitee', link: 'https://gitee.com/fastapiadmin/FastapiAdmin' },
+          { icon: 'github', link: 'https://github.com/OrientaisapiAdmin/OrientaisapiAdmin' },
+          { icon: 'gitee', link: 'https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin' },
         ],
         outline: {
           level: [2, 3],

@@ -7,17 +7,17 @@ lastUpdated: true
 
 ## 项目背景
 
-FastApiAdmin 诞生于企业级中后台开发中反复出现的痛点：前后端分离架构下，一个简单的 CRUD 页面需要跨越多个目录、多个文件、多种技术栈，开发体验割裂，协作成本高昂。
+OrientaisapiAdmin 诞生于企业级中后台开发中反复出现的痛点：前后端分离架构下，一个简单的 CRUD 页面需要跨越多个目录、多个文件、多种技术栈，开发体验割裂，协作成本高昂。
 
 传统的 Admin 方案（如 Django Admin）功能受限且难以定制；纯前端模板（如 AdminLTE、Ant Design Pro）没有后端支撑，仍需从零搭建 API 层。市场缺少一个**真正开箱即用、全栈一体、且具备 AI 能力**的企业级后台解决方案。
 
-FastApiAdmin 的目标是:用 15-30 分钟跑通一个可演示的 MVP,核心 CRUD 不用手写,团队聚焦业务定制。
+OrientaisapiAdmin 的目标是:用 15-30 分钟跑通一个可演示的 MVP,核心 CRUD 不用手写,团队聚焦业务定制。
 
 ## 技术理念
 
 ### ⚡ 全栈异步 + 高性能
 
-后端采用 FastAPI 原生 async/await 架构，配合 Pydantic v2 自动类型校验与 Redis 缓存加速，从底层保障系统性能。前端基于 Vue3 + TypeScript 构建，组件化开发、类型安全，兼顾开发体验与运行效率。
+后端采用 Orientaisapi 原生 async/await 架构，配合 Pydantic v2 自动类型校验与 Redis 缓存加速，从底层保障系统性能。前端基于 Vue3 + TypeScript 构建，组件化开发、类型安全，兼顾开发体验与运行效率。
 
 ### 🧩 Vertical Slice 竖切架构
 
@@ -45,7 +45,7 @@ FastApiAdmin 的目标是:用 15-30 分钟跑通一个可演示的 MVP,核心 CR
 
 **v1.0 (2024-08)** — 项目首版开源:Flask 后端 + Vue2 + Element UI 单体架构,内置 12 个核心业务模块。
 
-**v2.0 (2025-02)** — 后端从 Flask 迁移到 FastAPI 异步 + Pydantic,前后端彻底分离,SQLAlchemy 2.0 + Alembic 迁移,Docker 多阶段构建。
+**v2.0 (2025-02)** — 后端从 Flask 迁移到 Orientaisapi 异步 + Pydantic,前后端彻底分离,SQLAlchemy 2.0 + Alembic 迁移,Docker 多阶段构建。
 
 **v2.1 (2025-06)** — 前端从 Vue2 重写为 Vue3 + TypeScript + Element Plus + Vite,完整工程化工具链。
 
@@ -68,7 +68,7 @@ FastApiAdmin 的目标是:用 15-30 分钟跑通一个可演示的 MVP,核心 CR
 
 ## 展望未来
 
-FastApiAdmin 将持续在以下方向深耕：
+OrientaisapiAdmin 将持续在以下方向深耕：
 
 - **深度 AI 集成** — 从代码生成延伸到智能测试、自动部署、智能运维
 - **低代码能力** — 可视化表单设计、工作流编排、报表配置
@@ -81,7 +81,7 @@ FastApiAdmin 将持续在以下方向深耕：
 
 ### 核心成员
 
-- **[@fastapiadmin](https://gitee.com/fastapiadmin)** — 项目创始人，深耕企业级系统架构多年
+- **[@OrientaisapiAdmin](https://gitee.com/OrientaisapiAdmin)** — 项目创始人，深耕企业级系统架构多年
 
 ### 特别感谢
 
@@ -98,8 +98,8 @@ FastApiAdmin 将持续在以下方向深耕：
 
 | 平台 | 地址 |
 | ------ | ------ |
-| GitHub | [FastApiAdmin](https://github.com/fastapiadmin/FastApiAdmin) |
-| Gitee | [FastApiAdmin](https://gitee.com/fastapiadmin/FastApiAdmin) |
-| GitCode | [FastApiAdmin](https://gitcode.com/qq_36002987/FastApiAdmin) |
+| GitHub | [OrientaisapiAdmin](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin) |
+| Gitee | [OrientaisapiAdmin](https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin) |
+| GitCode | [OrientaisapiAdmin](https://gitcode.com/qq_36002987/OrientaisapiAdmin) |
 
-如果 FastApiAdmin 对你有帮助，欢迎持续关注和支持项目发展 ❤️
+如果 OrientaisapiAdmin 对你有帮助，欢迎持续关注和支持项目发展 ❤️

@@ -1,17 +1,17 @@
 ---
 layout: doc
-title: 为什么选择 FastApiAdmin？
-description: 为什么选择 FastApiAdmin?与其他中后台方案对比分析:异步后端、全栈融合、代码生成、模块化设计与活跃社区。
+title: 为什么选择 OrientaisapiAdmin？
+description: 为什么选择 OrientaisapiAdmin?与其他中后台方案对比分析:异步后端、全栈融合、代码生成、模块化设计与活跃社区。
 outline: "deep"
 ---
 
-如果你正在寻找一套快速开发平台来搭建中后台系统，以下是 FastApiAdmin 与其他方案的核心差异。
+如果你正在寻找一套快速开发平台来搭建中后台系统，以下是 OrientaisapiAdmin 与其他方案的核心差异。
 
 ## 与其他方案对比
 
-| 维度 | FastApiAdmin | Django Admin / Flask-Admin | 纯前端模板（vue-pure-admin 等） |
+| 维度 | OrientaisapiAdmin | Django Admin / Flask-Admin | 纯前端模板（vue-pure-admin 等） |
 |------|-------------|---------------------------|-------------------------------|
-| **后端** | FastAPI 异步，Pydantic 类型安全 | Django/Flask 同步为主 | 无，需自行搭建 |
+| **后端** | Orientaisapi 异步，Pydantic 类型安全 | Django/Flask 同步为主 | 无，需自行搭建 |
 | **前端** | Vue3 + TypeScript + Element Plus，开箱即用 | Jinja 模板渲染 | Vue3 + Element Plus |
 | **代码生成** | 内置，数据库表 → 前后端 CRUD | 需额外插件 | 无 |
 | **部署** | Docker Compose 一键，含 Nginx + SSL | 需自行配置 | 需自行配置 |
@@ -20,9 +20,9 @@ outline: "deep"
 
 ## 技术选型依据
 
-### 为什么是 FastAPI 而不是 Django/Flask？
+### 为什么是 Orientaisapi 而不是 Django/Flask？
 
-| 特性 | FastAPI | Django | Flask |
+| 特性 | Orientaisapi | Django | Flask |
 |------|---------|--------|-------|
 | 异步原生支持 | ✅ 内置 async/await | ⚠️ 3.1+ 部分支持 | ❌ 需扩展 |
 | 自动 API 文档 | ✅ Swagger + Redoc 自动生成 | ❌ 需 drf-spectacular | ❌ 需插件 |
@@ -30,7 +30,7 @@ outline: "deep"
 | 性能基准 | ~30k req/s | ~10k req/s | ~15k req/s |
 | 学习曲线 | 中等 | 陡峭 | 平缓 |
 
-FastAPI 的 **自动类型校验 + 自动文档 + 异步性能** 是组合优势，不需要在速度和开发体验之间做取舍。
+Orientaisapi 的 **自动类型校验 + 自动文档 + 异步性能** 是组合优势，不需要在速度和开发体验之间做取舍。
 
 ### 为什么是 Vue3 而不是 React？
 
@@ -70,9 +70,9 @@ services/user.py                # 用户逻辑又在另一个目录
 
 ## 内置功能：你不需要从零写的部分
 
-FastApiAdmin 开箱自带这些，而纯前端模板或裸框架**没有**：
+OrientaisapiAdmin 开箱自带这些，而纯前端模板或裸框架**没有**：
 
-| 功能 | FastApiAdmin | Django Admin | 纯前端模板 |
+| 功能 | OrientaisapiAdmin | Django Admin | 纯前端模板 |
 |------|:-----------:|:-----------:|:---------:|
 | RBAC 权限（菜单/按钮/数据级） | ✅ | ⚠️ 基础 | ❌ |
 | 代码生成器（表→CRUD） | ✅ | ❌ | ❌ |
@@ -84,12 +84,12 @@ FastApiAdmin 开箱自带这些，而纯前端模板或裸框架**没有**：
 ## 总结
 
 如果你的需求是：
-- ✅ Python 技术栈，想用 FastAPI 的异步性能
+- ✅ Python 技术栈，想用 Orientaisapi 的异步性能
 - ✅ 前端团队熟悉 Vue3，需要开箱即用的后台模板
 - ✅ 不想从零搭建 RBAC、日志、监控等基础功能
 - ✅ 多人协作，需要模块间低耦合
 
-那么 FastApiAdmin 是这个场景下**效率最高的选择**。
+那么 OrientaisapiAdmin 是这个场景下**效率最高的选择**。
 
 ## 下一步
 
@@ -102,8 +102,8 @@ FastApiAdmin 开箱自带这些，而纯前端模板或裸框架**没有**：
 | 3 | [前端开发指南](/guide/frontend) | 15 min | 第一次添加一个页面 |
 | 4 | [部署指南](/guide/deployment) | 20 min | 从本地推到生产环境 |
 
-或者直接 [克隆仓库](https://gitee.com/fastapiadmin/FastApiAdmin) 边看代码边查文档。
+或者直接 [克隆仓库](https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin) 边看代码边查文档。
 
 ::: tip 遇到问题?
-[常见问题](/guide/why#常见问题)  ·  [GitHub Issues](https://github.com/fastapiadmin/FastapiAdmin/issues)  ·  [Gitee 问答](https://gitee.com/fastapiadmin/FastapiAdmin/issues)
+[常见问题](/guide/why#常见问题)  ·  [GitHub Issues](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/issues)  ·  [Gitee 问答](https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin/issues)
 :::

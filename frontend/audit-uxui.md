@@ -1,4 +1,4 @@
-# FastapiAdmin 前端 UX/UI 审计报告（Web + 移动端）
+# OrientaisapiAdmin 前端 UX/UI 审计报告（Web + 移动端）
 
 - 审计轮次：摸底审计第 1 轮（**只读，未修改任何仓库文件**，本报告为唯一新增文件）
 - 审计对象：`frontend/web`（Vue3 + Vite + TS + Element Plus 2.14.3 + Tailwind v4 + Pinia）、`frontend/app`（uni-app + wot-ui + UnoCSS presetWot）、`frontend/docs`（VitePress）
@@ -190,7 +190,7 @@
 
 #### P2-12 文档站 zh/en 术语与正文范围不对齐
 
-- **现象**：VitePress 侧边栏同一份文档，中文标签为「**移动端开发指南**」，英文为「**Miniprogram Development Guide**」（`frontend/docs/.vitepress/config.mts` 的 `zhGuideSidebar` / `enGuideSidebar`）；正文页标题同样中英不等（`frontend/docs/src/guide/miniprogram.md:4` = 「FastApp 移动端开发指南」 vs `frontend/docs/src/en/guide/miniprogram.md:4` = 「Miniprogram Development Guide」），而正文同时覆盖 **H5 / 微信·支付宝小程序 / iOS·Android**。英文标签把 App 端排除了。
+- **现象**：VitePress 侧边栏同一份文档，中文标签为「**移动端开发指南**」，英文为「**Miniprogram Development Guide**」（`frontend/docs/.vitepress/config.mts` 的 `zhGuideSidebar` / `enGuideSidebar`）；正文页标题同样中英不等（`frontend/docs/src/guide/miniprogram.md:4` = 「OrientaisApp 移动端开发指南」 vs `frontend/docs/src/en/guide/miniprogram.md:4` = 「Miniprogram Development Guide」），而正文同时覆盖 **H5 / 微信·支付宝小程序 / iOS·Android**。英文标签把 App 端排除了。
 - **正向事实**：docs 中英文件数 1:1（`guide/` 与 `en/guide/` 均为 9 个 .md），无缺页。
 - **建议**：英文标签改为 "Mobile Development Guide"，与 App 端 `README` 中 "mobile application" 的用词对齐。
 
@@ -472,7 +472,7 @@
 
 ## 9. 附录：统计口径与复现命令
 
-所有统计均在仓库根目录 `/Users/tao/workspace/FastapiAdmin` 下执行，只读。
+所有统计均在仓库根目录 `/Users/tao/workspace/OrientaisapiAdmin` 下执行，只读。
 
 **模板内硬编码中文（第 1 节 / P1-2）**
 ```bash

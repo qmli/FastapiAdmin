@@ -372,12 +372,6 @@ export const MANUAL_MODULES_AFTER_SYSTEM: ManualModuleSection[] = [
         notes: ["地图 SDK 示例；完整性：地图实例初始化、标记与交互事件可用。"],
       },
       {
-        anchor: "page-db-pricing",
-        title: "定价",
-        path: "dashboard/pricing/index.vue",
-        notes: ["定价页模板；完整性：价格表、按钮或跳转链接展示齐全。"],
-      },
-      {
         anchor: "page-db-article",
         title: "文章管理",
         path: "dashboard/article/list/index.vue",
@@ -391,7 +385,7 @@ export const MANUAL_MODULES_AFTER_SYSTEM: ManualModuleSection[] = [
         title: "教程",
         path: "dashboard/tutorial/index.vue",
         notes: [
-          "视频 Tab + 功能验收 Tab；正文含用户/角色详述与其余模块完整性清单。",
+          "功能验收 Tab 与组件展示 Tab；正文含用户/角色详述与其余模块完整性清单。",
           "完整性：目录筛选、锚点滚动、手册内链跳转可用。",
         ],
       },

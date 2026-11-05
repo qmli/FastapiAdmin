@@ -1,8 +1,9 @@
-<!-- 用户菜单：头像弹出个人中心与锁屏 -->
+<!-- 用户菜单：头像弹出个人中心、锁屏与退出登录 -->
 <template>
   <!-- inline-flex + items-center：与顶栏 FaIconButton 同一中线对齐，避免 Popover 触发层基线偏移 -->
   <div class="fa-user-menu inline-flex shrink-0 items-center leading-none">
     <ElPopover
+      ref="userMenuPopover"
       placement="bottom-end"
       :width="240"
       :hide-after="0"
@@ -63,11 +64,19 @@
               <span class="text-sm">{{ $t("topBar.user.userCenter") }}</span>
             </li>
             <li
-              class="flex items-center p-2 select-none rounded-md cursor-pointer last:mb-0 hover:bg-(--el-color-primary)/10"
+              class="flex items-center p-2 select-none rounded-md cursor-pointer hover:bg-(--el-color-primary)/10"
               @click="lockScreen()"
             >
               <FaSvgIcon icon="ri:lock-line" class="mr-2 text-base" />
               <span class="text-sm">{{ $t("topBar.user.lockScreen") }}</span>
+            </li>
+            <li class="h-px my-3 bg-g-300/80" aria-hidden="true"></li>
+            <li
+              class="flex items-center p-2 select-none rounded-md cursor-pointer hover:bg-(--el-color-primary)/10"
+              @click="loginOut"
+            >
+              <FaSvgIcon icon="ri:logout-box-r-line" class="mr-2 text-base" />
+              <span class="text-sm">{{ $t("topBar.user.logout") }}</span>
             </li>
           </ul>
         </div>
@@ -78,13 +87,17 @@
 
 <script setup lang="ts">
 import { useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
 import { useUserStore } from "@stores";
 import { mittBus } from "@utils";
 
 defineOptions({ name: "FaUserMenu" });
 
 const router = useRouter();
+const { t } = useI18n();
 const userStore = useUserStore();
+const userMenuPopover = ref<{ hide: () => void } | null>(null);
+const logoutPending = ref(false);
 
 const { info: userInfo } = storeToRefs(userStore);
 
@@ -108,6 +121,30 @@ function goPage(path: string): void {
 
 function lockScreen(): void {
   mittBus.emit("openLockScreen");
+}
+
+async function loginOut(): Promise<void> {
+  if (logoutPending.value) {
+    return;
+  }
+  userMenuPopover.value?.hide();
+  try {
+    await ElMessageBox.confirm(t("common.logoutTips"), t("common.tips"), {
+      confirmButtonText: t("common.confirm"),
+      cancelButtonText: t("common.cancel"),
+      type: "warning",
+    });
+  } catch {
+    return;
+  }
+  logoutPending.value = true;
+  try {
+    await userStore.logout();
+  } catch {
+    // 本地会话已清理并跳转登录；接口错误由请求拦截器提示
+  } finally {
+    logoutPending.value = false;
+  }
 }
 </script>
 

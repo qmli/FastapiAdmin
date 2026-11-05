@@ -18,7 +18,7 @@
  * - en: English
  *
  * @module locales
- * @author FastapiAdmin Team
+ * @author OrientaisapiAdmin Team
  */
 
 import { LanguageEnum } from "@/enums/appEnum";

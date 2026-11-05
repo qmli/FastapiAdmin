@@ -38,9 +38,9 @@ class Settings(BaseSettings):
     # ******************* API文档配置 ****************** #
     # ================================================= #
     DEBUG: bool = True  # 调试模式
-    TITLE: str = "🎉 FastapiAdmin 🎉 "  # 文档标题
+    TITLE: str = "🎉 OrientaisapiAdmin 🎉 "  # 文档标题
     VERSION: str = "3.0.0"  # 版本号
-    DESCRIPTION: str = "一个基于fastapi、sqlalchemy、redis实现的轻量化框架"  # 文档描述
+    DESCRIPTION: str = "一个基于Orientaisapi、sqlalchemy、redis实现的轻量化框架"  # 文档描述
     SUMMARY: str = "接口汇总"  # 文档概述
     DOCS_URL: str = "/docs"  # Swagger UI路径
     REDOC_URL: str = "/redoc"  # ReDoc路径
@@ -60,12 +60,13 @@ class Settings(BaseSettings):
     ALLOW_METHODS: list[str] = ["*"]  # 允许的HTTP方法
     ALLOW_HEADERS: list[str] = ["*"]  # 允许的请求头
     ALLOW_CREDENTIALS: bool = True  # 是否允许携带cookie
-    CORS_EXPOSE_HEADERS: list[str] = ["X-Request-ID"]
+    # 下载进度和保存文件名要读这两个响应头；Content-Length 本身已是 CORS 安全头
+    CORS_EXPOSE_HEADERS: list[str] = ["X-Request-ID", "Content-Disposition", "X-File-Size"]
 
     # ================================================= #
     # ******************* 登录认证配置 ****************** #
     # ================================================= #
-    SECRET_KEY: str = "fastapiadmin-dev-secret-key-do-not-use-in-production"  # JWT密钥（必须通过环境变量 SECRET_KEY 设置，无默认值）
+    SECRET_KEY: str = "OrientaisapiAdmin-dev-secret-key-do-not-use-in-production"  # JWT密钥（必须通过环境变量 SECRET_KEY 设置，无默认值）
     ALGORITHM: str = "HS256"  # JWT算法
     ACCESS_TOKEN_EXPIRE_SECONDS: int = 60 * 60 * 12  # access_token过期时间(秒)12 小时
     REFRESH_TOKEN_EXPIRE_SECONDS: int = 60 * 60 * 12  # refresh_token过期时间(秒)12 小时
@@ -103,7 +104,7 @@ class Settings(BaseSettings):
     DATABASE_PORT: int = 3306
     DATABASE_USER: str = "root"
     DATABASE_PASSWORD: str = ""
-    DATABASE_NAME: str = "fastapiadmin"
+    DATABASE_NAME: str = "OrientaisapiAdmin"
 
     # ================================================= #
     # ******************** Redis配置 ******************* #
@@ -174,7 +175,7 @@ class Settings(BaseSettings):
     # ================================================= #
     # ******************* 安全中间件配置 ****************** #
     # ================================================= #
-    ALLOWED_HOSTS: list[str] = ["service.fastapiadmin.com", "*.fastapiadmin.com"]  # 允许访问的主机名列表（生产域名）
+    ALLOWED_HOSTS: list[str] = ["service.OrientaisapiAdmin.com", "*.OrientaisapiAdmin.com"]  # 允许访问的主机名列表（生产域名）
     # 容器内健康检查走 http://localhost:8001、本地直连调试都需要 Host: localhost/127.0.0.1/[::1]；
     # 该放行范围由下面的开关控制——生产若不需要（例如健康检查改走 127.0.0.1 之外的内部域名）可置 False。
     ALLOW_LOCALHOST_HOSTS: bool = True
@@ -214,8 +215,21 @@ class Settings(BaseSettings):
         ".svg",
         ".xls",
         ".xlsx",
+        ".json",
+        ".zip",
+        ".7z",
+        ".rar",
+        ".tar",
+        ".gz",
+        ".tgz",
+        ".bz2",
+        ".xz",
     ]
-    MAX_FILE_SIZE: int = 10 * 1024 * 1024  # 最大文件大小(10MB)
+    MAX_FILE_SIZE: int = 10 * 1024 * 1024  # 单次整包上传上限(10MB)
+    CHUNK_UPLOAD_MAX_SIZE: int = 500 * 1024 * 1024  # 分片上传总大小上限(500MB)
+    CHUNK_UPLOAD_PART_SIZE: int = 8 * 1024 * 1024  # 单片大小，低于 Nginx 的 50MB 限制
+    CHUNK_UPLOAD_PATH: Path = Path("temp/upload-chunks")  # 分片临时目录，不放在可公开访问的 static 下
+    CHUNK_UPLOAD_TTL_HOURS: int = 24  # 未完成的分片保留时间
 
     # ================================================= #
     # ***************** Swagger配置 ***************** #
@@ -349,7 +363,7 @@ class Settings(BaseSettings):
         return db_connect
 
     @property
-    def FASTAPI_CONFIG(self) -> dict[str, Any]:
+    def Orientaisapi_CONFIG(self) -> dict[str, Any]:
         return {
             "debug": self.DEBUG,
             "title": self.TITLE,

@@ -1,11 +1,11 @@
 ---
 layout: doc
 title: 前端开发指南
-description: FastApiAdmin 前端开发指南,Vue3 + TypeScript + Element Plus + Vite 技术栈的目录结构、组件封装、Pinia 状态管理、Axios 封装与 API 接入。
+description: OrientaisapiAdmin 前端开发指南,Vue3 + TypeScript + Element Plus + Vite 技术栈的目录结构、组件封装、Pinia 状态管理、Axios 封装与 API 接入。
 outline: "deep"
 ---
 
-> 项目结构、路径别名、环境变量等详细说明见 [frontend/web/README.md](https://github.com/fastapiadmin/FastapiAdmin/blob/master/frontend/web/README.md)。
+> 项目结构、路径别名、环境变量等详细说明见 [frontend/web/README.md](https://github.com/OrientaisapiAdmin/OrientaisapiAdmin/blob/master/frontend/web/README.md)。
 
 ## 技术栈
 

@@ -7,8 +7,8 @@ description: "Spin up a working MVP in 15-30 minutes: prerequisites, source, Doc
 
 ## Demo Environment
 
-- Website: [https://service.fastapiadmin.com](https://service.fastapiadmin.com)
-- Web: [https://service.fastapiadmin.com/web](https://service.fastapiadmin.com/web)
+- Website: [https://service.OrientaisapiAdmin.com](https://service.OrientaisapiAdmin.com)
+- Web: [https://service.OrientaisapiAdmin.com/web](https://service.OrientaisapiAdmin.com/web)
 - Demo account: `admin` / `123456` (**for the official demo site only — do not use in production**; change the default password immediately after first deployment)
 
 ## Prerequisites
@@ -16,7 +16,7 @@ description: "Spin up a working MVP in 15-30 minutes: prerequisites, source, Doc
 | Type | Technology | Version |
 |------|------------|---------|
 | Backend | Python | ≥ 3.10 (3.12 recommended) |
-| Backend | FastAPI | 0.109+ |
+| Backend | Orientaisapi | 0.109+ |
 | Frontend | Node.js | ≥ 20.0 |
 | Frontend | pnpm | ≥ 9.0 |
 | Web UI | Element Plus | 2.10+ |
@@ -26,9 +26,9 @@ description: "Spin up a working MVP in 15-30 minutes: prerequisites, source, Doc
 ## Get the Code
 
 ```bash
-git clone https://github.com/fastapiadmin/FastApiAdmin.git
+git clone https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 # or via Gitee
-git clone https://gitee.com/fastapiadmin/FastApiAdmin.git
+git clone https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 ```
 
 ## Backend Setup
@@ -36,7 +36,7 @@ git clone https://gitee.com/fastapiadmin/FastApiAdmin.git
 ### 1. Configure Environment
 
 ```bash
-cd FastapiAdmin/backend
+cd OrientaisapiAdmin/backend
 cp env/.env.example env/.env.dev
 # Edit env/.env.dev with your database, Redis, JWT secret, etc.
 ```
@@ -69,12 +69,12 @@ python main.py upgrade --env=dev
 
 ```bash
 # Web Frontend (Vue3)
-cd FastapiAdmin/frontend/web
+cd OrientaisapiAdmin/frontend/web
 pnpm install
 pnpm run dev
 
 # Documentation Site (VitePress)
-cd FastapiAdmin/frontend/docs
+cd OrientaisapiAdmin/frontend/docs
 pnpm install
 pnpm run dev
 ```

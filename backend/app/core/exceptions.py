@@ -1,8 +1,8 @@
 from functools import wraps
 from typing import Any
 
-from fastapi import FastAPI, Request, status
-from fastapi.exceptions import RequestValidationError, ResponseValidationError
+from Orientaisapi import Orientaisapi, Request, status
+from Orientaisapi.exceptions import RequestValidationError, ResponseValidationError
 from sqlalchemy.exc import DisconnectionError, IntegrityError, InterfaceError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
@@ -161,7 +161,7 @@ def _is_connection_detail(detail: str | None) -> bool:
     return any(hint in text for hint in _CONNECTION_HINTS)
 
 
-def handle_exception(app: FastAPI) -> None:
+def handle_exception(app: Orientaisapi) -> None:
     @app.exception_handler(CustomException)
     async def custom_exception_handler(request: Request, exc: CustomException) -> JSONResponse:
         # 4xx 是「客户端可修正」的业务结果，5xx 才是服务端故障：分级记录，

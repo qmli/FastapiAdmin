@@ -74,7 +74,7 @@ const t = computed(() => isEn.value
 )
 
 const primaryHref = computed(() => isEn.value ? '/en/guide/start' : '/guide/start')
-const secondaryHref = 'https://service.fastapiadmin.com/web'
+const secondaryHref = 'https://service.OrientaisapiAdmin.com/web'
 
 /**
  * 标准 4-条件互斥显示控制器:

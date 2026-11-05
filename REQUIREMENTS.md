@@ -13,7 +13,7 @@
 
 ### 1.1 背景
 
-FastapiAdmin 是一个基于 FastAPI + SQLAlchemy 的管理后台框架，需要支持 SaaS 多租户模式。平台提供完善的多租户隔离和授权体系，包含平台管理端、套餐体系、租户独立授权、插件系统、工单系统等能力。
+OrientaisapiAdmin 是一个基于 Orientaisapi + SQLAlchemy 的管理后台框架，需要支持 SaaS 多租户模式。平台提供完善的多租户隔离和授权体系，包含平台管理端、套餐体系、租户独立授权、插件系统、工单系统等能力。
 
 ### 1.2 核心目标
 
@@ -2913,7 +2913,7 @@ Redis 缓存监控，提供缓存统计信息、缓存名称列表、键值查�
 
 #### 37.4.1 业务描述
 
-Prometheus 指标监控，集成 prometheus-fastapi-instrumentator 自动采集 HTTP 请求指标，暴露 `/metrics` 端点供 Prometheus 抓取。
+Prometheus 指标监控，集成 prometheus-Orientaisapi-instrumentator 自动采集 HTTP 请求指标，暴露 `/metrics` 端点供 Prometheus 抓取。
 
 #### 37.4.2 采集指标
 

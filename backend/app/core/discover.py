@@ -14,7 +14,7 @@ import importlib
 import re
 from pathlib import Path
 
-from fastapi import APIRouter, FastAPI
+from Orientaisapi import APIRouter, Orientaisapi
 
 from app.core.logger import logger
 
@@ -28,7 +28,7 @@ class DynamicRouterRegistry:
     def __init__(self) -> None:
         self._cache: APIRouter | None = None
 
-    def init_app(self, app: FastAPI) -> "DynamicRouterRegistry":
+    def init_app(self, app: Orientaisapi) -> "DynamicRouterRegistry":
         """构建动态路由、注册到 app——返回 self 支持链式调用。"""
         router = self._build()
         app.include_router(router)
@@ -109,10 +109,10 @@ class DynamicRouterRegistry:
         return root_router
 
 
-def check_route_conflicts(app: FastAPI) -> None:
+def check_route_conflicts(app: Orientaisapi) -> None:
     """启动期检测路由冲突：同一路径被注册两次时，先注册的会静默屏蔽后注册的。
 
-    FastAPI 按注册顺序首次匹配，冲突不会报错，只会让部分接口永远不可达——
+    Orientaisapi 按注册顺序首次匹配，冲突不会报错，只会让部分接口永远不可达——
     通常来自插件自带 prefix 与内置模块撞车，或同一 router 被重复挂载。
     """
     seen: dict[tuple[str, str], str] = {}

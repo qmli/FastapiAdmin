@@ -1,6 +1,6 @@
 from typing import Any
 
-from fastapi import FastAPI
+from Orientaisapi import Orientaisapi
 from redis import exceptions  # noqa: F401  # lqm rm 下方连接代码已注释，保留导入，不是删除
 from redis.asyncio import Redis
 
@@ -12,13 +12,13 @@ from app.core.logger import logger
 # lqm rm 恢复：取消本文件中「lqm rm 原 Redis」注释，并把 REDIS_ENABLE 改回 true（同时恢复 docker-compose 里的 Redis 服务注释）。
 
 
-async def redis_connect(app: FastAPI, status: bool) -> Redis | None:
+async def redis_connect(app: Orientaisapi, status: bool) -> Redis | None:
     """创建或关闭 Redis 连接。
 
     连接实现已注释（lqm rm），不是删除。当前不访问 Redis，调用方改走数据库键值表。
 
     参数:
-    - app (FastAPI): FastAPI应用实例。
+    - app (Orientaisapi): Orientaisapi应用实例。
     - status (bool): 连接状态,True为创建连接,False为关闭连接。
 
     返回:

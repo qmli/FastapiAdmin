@@ -14,8 +14,8 @@ import pathlib
 import re
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
+from Orientaisapi import Orientaisapi
+from Orientaisapi.testclient import TestClient
 
 from app.common.enums import RET
 from app.core.exceptions import CustomException, handle_exception, resolve_http_status
@@ -24,7 +24,7 @@ from app.core.logger import logger
 _APP_DIR = pathlib.Path(__file__).resolve().parent.parent / "app"
 _EXCEPTIONS_FILE = _APP_DIR / "core" / "exceptions.py"
 _STATUS_KWARG = "status_code="
-# 唯一允许的例外：FastAPI 路由装饰器的框架参数（如 @Router.post(..., status_code=201)），
+# 唯一允许的例外：Orientaisapi 路由装饰器的框架参数（如 @Router.post(..., status_code=201)），
 # 与「业务错误码 → HTTP 语义」无关；去掉它会改变创建类接口的 HTTP 语义（201→200），故白名单放行。
 _ROUTE_DECORATOR_LINE = re.compile(r"^\s*@\w+\.(get|post|put|patch|delete|head|options)\(")
 
@@ -44,7 +44,7 @@ def test_no_explicit_status_code_in_business_code() -> None:
                 continue
             record = f"{path.relative_to(_APP_DIR.parent)}:{lineno}: {line.strip()[:120]}"
             if _ROUTE_DECORATOR_LINE.match(line):
-                allowed.append(record)  # FastAPI 路由装饰器参数（框架语义，非业务错误码）
+                allowed.append(record)  # Orientaisapi 路由装饰器参数（框架语义，非业务错误码）
                 continue
             violations.append(record)
     assert violations == [], f"业务代码出现显式 status_code 传参（应改为 code=... 或 CustomException.internal）：{violations}"
@@ -96,7 +96,7 @@ def test_no_internal_entry_and_unexpected_errors_use_global_handler() -> None:
     assert not hasattr(CustomException, "internal")
     assert resolve_http_status(RET.SERVERERR.code) == 500  # 码仍在映射表内，供显式声明服务端故障的业务码使用
 
-    app = FastAPI()
+    app = Orientaisapi()
     handle_exception(app)
 
     @app.get("/unexpected")
@@ -119,8 +119,8 @@ def test_unmapped_code_falls_back_to_client_error_net() -> None:
 # ── 3) 语义不变（HTTP 层实测） ───────────────────────────────────────────────
 
 
-def _semantic_probe_app() -> FastAPI:
-    app = FastAPI()
+def _semantic_probe_app() -> Orientaisapi:
+    app = Orientaisapi()
     handle_exception(app)
 
     @app.get("/captcha-expired")
@@ -185,7 +185,7 @@ def test_internal_faults_are_not_wrapped_locally() -> None:
 
 def test_business_error_passes_through_try_and_stays_4xx() -> None:
     """try 内抛出的业务 400 穿过「日志 + raise」的宽泛 except 后仍是 400。"""
-    app = FastAPI()
+    app = Orientaisapi()
     handle_exception(app)
 
     async def _service() -> None:

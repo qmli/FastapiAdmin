@@ -97,7 +97,7 @@ const t = computed(() =>
         eyebrow: 'Full-Stack, End-to-End',
         title: 'One Stack, End to End',
         subtitle:
-          'Web management, AI code generation, and a FastAPI async backend — built as one stack, deployed in days.',
+          'Web management, AI code generation, and a Orientaisapi async backend — built as one stack, deployed in days.',
         stepLabel: 'Stage',
       }
     : {
@@ -105,7 +105,7 @@ const t = computed(() =>
         eyebrow: '全栈贯通',
         title: '一套代码,前后端打通',
         subtitle:
-          'Web 管理后台 / AI 代码生成 / FastAPI 异步后端,从底层到页面一栈打通。',
+          'Web 管理后台 / AI 代码生成 / Orientaisapi 异步后端,从底层到页面一栈打通。',
         stepLabel: '阶段',
       }
 )
@@ -124,7 +124,7 @@ const steps = computed<Step[]>(() =>
             'Audit logs + operation history',
           ],
           images: [
-            { src: '/showcase/dashboard.webp', alt: 'FastApiAdmin Web Dashboard' },
+            { src: '/showcase/dashboard.webp', alt: 'OrientaisapiAdmin Web Dashboard' },
             { src: '/showcase/ai.webp', alt: 'AI Assistant built into the admin console' },
           ],
         },
@@ -145,7 +145,7 @@ const steps = computed<Step[]>(() =>
         {
           id: 3,
           anchor: 'end-to-end-api',
-          title: 'FastAPI Async Backend',
+          title: 'Orientaisapi Async Backend',
           desc: 'Native async/await end-to-end. Pydantic auto-validation, SQLAlchemy 2.0, Redis caching, JWT + OAuth2.',
           features: [
             'Async/await all the way down',
@@ -153,7 +153,7 @@ const steps = computed<Step[]>(() =>
             'JWT + OAuth2 + RBAC',
           ],
           images: [
-            { src: '/showcase/login.webp', alt: 'FastAPI Login and API auth' },
+            { src: '/showcase/login.webp', alt: 'Orientaisapi Login and API auth' },
           ],
         },
       ]
@@ -169,7 +169,7 @@ const steps = computed<Step[]>(() =>
             '操作日志 + 审计追踪',
           ],
           images: [
-            { src: '/showcase/dashboard.webp', alt: 'FastApiAdmin Web 管理后台' },
+            { src: '/showcase/dashboard.webp', alt: 'OrientaisapiAdmin Web 管理后台' },
             { src: '/showcase/ai.webp', alt: '内置 AI 智能助手' },
           ],
         },
@@ -190,7 +190,7 @@ const steps = computed<Step[]>(() =>
         {
           id: 3,
           anchor: 'end-to-end-api',
-          title: 'FastAPI 异步后端',
+          title: 'Orientaisapi 异步后端',
           desc: '原生 async/await 全链路。Pydantic 自动校验,SQLAlchemy 2.0,Redis 缓存,JWT + OAuth2 认证。',
           features: [
             '全异步 async/await',
@@ -198,7 +198,7 @@ const steps = computed<Step[]>(() =>
             'JWT + OAuth2 + RBAC',
           ],
           images: [
-            { src: '/showcase/login.webp', alt: 'FastAPI 登录与 API 认证' },
+            { src: '/showcase/login.webp', alt: 'Orientaisapi 登录与 API 认证' },
           ],
         },
       ]

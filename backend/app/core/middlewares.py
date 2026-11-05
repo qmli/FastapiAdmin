@@ -8,7 +8,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.requests import Request
 from starlette.responses import RedirectResponse, Response
-from starlette.types import ASGIApp
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 from app.common.enums import RedisInitKeyConfig, SysParamKey
 from app.common.response import ErrorResponse
@@ -109,11 +109,25 @@ class RequestLogMiddleware(BaseHTTPMiddleware):
             return {SysParamKey.DEMO_ENABLE: False, SysParamKey.IP_WHITE_LIST: (), SysParamKey.IP_BLACK_LIST: ()}
 
 
+def _is_file_download_path(path: object) -> bool:
+    """文件下载不压缩，否则会丢掉 Content-Length，前端无法计算进度。"""
+    if not isinstance(path, str):
+        return False
+    parts = [part for part in path.lower().split("/") if part]
+    return "download" in parts or "download_dir" in parts
+
+
 class CustomGZipMiddleware(GZipMiddleware):
-    """GZip 压缩中间件"""
+    """GZip 压缩中间件。文件下载按原始字节返回，并保留 Content-Length。"""
 
     def __init__(self, app: ASGIApp) -> None:
         super().__init__(app, minimum_size=settings.GZIP_MIN_SIZE, compresslevel=settings.GZIP_COMPRESS_LEVEL)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and _is_file_download_path(scope.get("path")):
+            await self.app(scope, receive, send)
+            return
+        await super().__call__(scope, receive, send)
 
 
 class CustomHTTPSRedirectMiddleware(BaseHTTPMiddleware):

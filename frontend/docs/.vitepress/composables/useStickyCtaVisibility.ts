@@ -44,7 +44,7 @@ export function useStickyCtaVisibility(options: StickyCtaVisibilityOptions) {
   /** media query listener 引用 — 必须在 onUnmounted 引用同一引用,否则 removeEventListener 失效 */
   let mediaChangeHandler: ((e: MediaQueryListEvent) => void) | null = null
 
-  const STORAGE_KEY = 'fastapiadmin-sticky-cta-dismissed'
+  const STORAGE_KEY = 'OrientaisapiAdmin-sticky-cta-dismissed'
   const TTL_MS = 24 * 60 * 60 * 1000
 
   /** 检查 24h TTL 是否过期 */

@@ -16,8 +16,7 @@
   },
   "manualPage": {
     "title": "操作手册",
-    "intro": "视频演示常用操作流程；「功能验收」正文按模块列出已实现界面与权限，用于核对功能是否覆盖完整（非评价好坏）。正式环境可将演示视频替换为自有 CDN / 静态资源地址。",
-    "videoTab": "视频演示",
+    "intro": "「功能验收」正文按模块列出已实现界面与权限，用于核对功能是否覆盖完整（非评价好坏）。",
     "manualTab": "功能验收",
     "widgetsTab": "组件展示",
     "widgetsTitle": "组件展示",
@@ -25,7 +24,6 @@
     "widgetsMarkdown": "Markdown 渲染",
     "widgetsComment": "评论组件",
     "widgetsECharts": "ECharts 图表",
-    "videoHint": "可随时暂停、调速与全屏观看。",
     "manualHint": "支持目录锚点与筛选；正文「功能完整性验收」与代码已实现的检索、工具栏、行操作、弹层等逐项对应，便于漏项检查。"
   },
   "topBar": {
@@ -312,7 +310,17 @@
     "bar": ["通知", "消息", "待办"],
     "empty": "暂无通知",
     "text": ["暂无"],
-    "viewAll": "查看全部"
+    "viewAll": "查看全部",
+    "detail": "通知详情",
+    "read": "已读",
+    "fieldTitle": "标题",
+    "fieldType": "类型",
+    "fieldTime": "时间",
+    "fieldDesc": "描述",
+    "fieldContent": "内容",
+    "emptyContent": "暂无内容",
+    "typeNotice": "通知",
+    "typeAnnounce": "公告"
   },
   "worktab": {
     "scrollLeft": "向左滚动标签",
@@ -551,7 +559,6 @@
       "workplace": "工作台",
       "analysis": "分析页",
       "visualization": "三维可视化",
-      "pricing": "定价",
       "tutorial": "操作手册"
     },
     "article": {

@@ -10,7 +10,7 @@ apscheduler==3.11.0                    # 定时任务
 bleach==6.4.0                          # HTML 过滤
 click==8.1.7                           # 命令行参数解析（typer 依赖）
 croniter==6.2.4                        # cron 表达式校验
-fastapi==0.138.2                       # Web 框架
+fastapi==0.138.2                           # Web 框架；业务代码通过同目录 Orientaisapi 包导入
 greenlet==3.5.2                        # SQLAlchemy 异步必需
 httpx==0.28.1                          # HTTP 客户端
 jinja2==3.1.6                          # 模板引擎（代码生成）

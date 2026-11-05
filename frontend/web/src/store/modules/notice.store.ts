@@ -25,7 +25,7 @@
  * - 刷新页面后保留已读状态
  *
  * @module store/modules/notice.store
- * @author FastapiAdmin Team
+ * @author OrientaisapiAdmin Team
  */
 import { store } from "@stores";
 import NoticeAPI, { NoticeTable } from "@/api/module_system/notice";
@@ -53,6 +53,11 @@ export const useNoticeStore = defineStore(
       const response = await NoticeAPI.listNoticeAvailable();
       const items = Array.isArray(response.data?.data) ? response.data.data : [];
       applyNoticeItems(items);
+    }
+
+    /** 用同一次可用公告结果刷新未读计数，避免面板和角标各拉一次。 */
+    function applyAvailable(items: NoticeTable[]) {
+      applyNoticeItems(Array.isArray(items) ? items : []);
     }
 
     function applyNoticeItems(items: NoticeTable[]) {
@@ -114,6 +119,7 @@ export const useNoticeStore = defineStore(
       isNoticeLoaded,
       readIds,
       getNotice,
+      applyAvailable,
       markAsRead,
       markAllAsRead,
       clearUserInfo,

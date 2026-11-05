@@ -7,8 +7,8 @@ description: "15-30 分钟跑通一个可演示的 MVP:环境准备、代码拉�
 
 ## 🍪 演示环境
 
-- 官网：[https://service.fastapiadmin.com](https://service.fastapiadmin.com)
-- Web 端：[https://service.fastapiadmin.com/web](https://service.fastapiadmin.com/web)
+- 官网：[https://service.OrientaisapiAdmin.com](https://service.OrientaisapiAdmin.com)
+- Web 端：[https://service.OrientaisapiAdmin.com/web](https://service.OrientaisapiAdmin.com/web)
 - 演示账号：`admin` / `123456`（**仅限官方演示站使用，请勿用于生产环境**；首次部署后请立即修改默认密码）
 
 ## 环境准备
@@ -16,7 +16,7 @@ description: "15-30 分钟跑通一个可演示的 MVP:环境准备、代码拉�
 | 类型 | 技术栈 | 版本 |
 |------|--------|------|
 | 后端 | Python | ≥ 3.10（推荐 3.12） |
-| 后端 | FastAPI | 0.109+ |
+| 后端 | Orientaisapi | 0.109+ |
 | 前端 | Node.js | ≥ 20.0 |
 | 前端 | pnpm | ≥ 9.0 |
 | Web UI | Element Plus | 2.10+ |
@@ -26,9 +26,9 @@ description: "15-30 分钟跑通一个可演示的 MVP:环境准备、代码拉�
 ## 获取代码
 
 ```bash
-git clone https://github.com/fastapiadmin/FastApiAdmin.git
+git clone https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 # 或使用 Gitee
-git clone https://gitee.com/fastapiadmin/FastApiAdmin.git
+git clone https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 ```
 
 ## 后端启动
@@ -36,7 +36,7 @@ git clone https://gitee.com/fastapiadmin/FastApiAdmin.git
 ### 1. 配置环境变量
 
 ```bash
-cd FastapiAdmin/backend
+cd OrientaisapiAdmin/backend
 cp env/.env.example env/.env.dev
 # 编辑 env/.env.dev，填写数据库连接、Redis、JWT 密钥等
 ```
@@ -72,12 +72,12 @@ uv run main.py upgrade --env=dev
 
 ```bash
 # Web 前端 (Vue3)
-cd FastapiAdmin/frontend/web
+cd OrientaisapiAdmin/frontend/web
 pnpm install
 pnpm run dev
 
 # 文档网站 (VitePress)
-cd FastapiAdmin/frontend/docs
+cd OrientaisapiAdmin/frontend/docs
 pnpm install
 pnpm run dev
 ```
