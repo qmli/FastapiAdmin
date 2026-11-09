@@ -1,6 +1,6 @@
 """把已安装的 fastapi 暴露为 Orientaisapi。
 
-PyPI 上没有 Orientaisapi 这个发行版。业务代码统一从 Orientaisapi 导入，
+PyPI 上没有 orientaisapi 这个发行版。业务代码统一从 orientaisapi 导入，
 这里在进程内把同名包和子模块转到 fastapi，并把 FastAPI 类改名为 Orientaisapi。
 """
 
