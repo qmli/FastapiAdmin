@@ -2,9 +2,9 @@ import asyncio
 from collections.abc import AsyncGenerator
 from typing import Annotated
 
-from Orientaisapi import APIRouter, Body, Depends, Path, Query, Request, Security, status
-from Orientaisapi.responses import JSONResponse
-from Orientaisapi.sse import EventSourceResponse, ServerSentEvent
+from orientaisapi import APIRouter, Body, Depends, Path, Query, Request, Security, status
+from orientaisapi.responses import JSONResponse
+from orientaisapi.sse import EventSourceResponse, ServerSentEvent
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.response import ResponseSchema, SuccessResponse

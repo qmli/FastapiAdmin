@@ -14,8 +14,8 @@ import pathlib
 import re
 
 import pytest
-from Orientaisapi import Orientaisapi
-from Orientaisapi.testclient import TestClient
+from orientaisapi import Orientaisapi
+from orientaisapi.testclient import TestClient
 
 from app.common.enums import RET
 from app.core.exceptions import CustomException, handle_exception, resolve_http_status

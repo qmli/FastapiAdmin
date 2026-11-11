@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 from typing import Any
 
-from Orientaisapi import UploadFile
+from orientaisapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config.setting import settings

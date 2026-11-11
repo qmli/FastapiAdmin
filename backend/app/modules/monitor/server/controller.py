@@ -1,5 +1,5 @@
-from Orientaisapi import APIRouter, Security
-from Orientaisapi.responses import JSONResponse
+from orientaisapi import APIRouter, Security
+from orientaisapi.responses import JSONResponse
 
 from app.common.response import ResponseSchema, SuccessResponse
 from app.core.dependencies import AuthPermission

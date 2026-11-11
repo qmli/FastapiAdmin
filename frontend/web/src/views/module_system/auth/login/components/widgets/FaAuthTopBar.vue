@@ -124,7 +124,7 @@ import { LoginPanelAlign } from "../composables/useLoginPanelAlign";
 
 defineOptions({ name: "AuthTopBar" });
 
-const DEFAULT_APP_VERSION = "3.0.0";
+const DEFAULT_APP_VERSION = "0.0.1";
 
 interface Props {
   /** 登录区表单水平对齐；未传入时不展示布局切换 */

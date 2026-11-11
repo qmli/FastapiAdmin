@@ -3,7 +3,7 @@
 from io import BytesIO
 
 import pytest
-from Orientaisapi import UploadFile
+from orientaisapi import UploadFile
 
 from app.config.setting import settings
 from app.core.exceptions import CustomException

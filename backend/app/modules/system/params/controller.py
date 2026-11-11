@@ -1,7 +1,7 @@
 from typing import Annotated, Any
 
-from Orientaisapi import APIRouter, Body, Depends, Path, Security
-from Orientaisapi.responses import JSONResponse
+from orientaisapi import APIRouter, Body, Depends, Path, Security
+from orientaisapi.responses import JSONResponse
 from redis.asyncio.client import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 

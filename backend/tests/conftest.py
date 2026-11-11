@@ -17,7 +17,7 @@ from unittest.mock import AsyncMock, patch
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pytest
-from Orientaisapi.testclient import TestClient
+from orientaisapi.testclient import TestClient
 
 # ============================================================
 # 测试环境变量

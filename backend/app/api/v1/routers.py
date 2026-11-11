@@ -1,6 +1,6 @@
 """v1 路由总表"""
 
-from Orientaisapi import APIRouter
+from orientaisapi import APIRouter
 
 from app.modules.ai.chat.controller import ChatRouter
 from app.modules.common.file.controller import FileRouter

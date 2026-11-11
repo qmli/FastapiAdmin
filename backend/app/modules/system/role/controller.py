@@ -1,7 +1,7 @@
 from typing import Annotated, Any
 
-from Orientaisapi import APIRouter, Body, Depends, Path, Query, Security, status
-from Orientaisapi.responses import JSONResponse, StreamingResponse
+from orientaisapi import APIRouter, Body, Depends, Path, Query, Security, status
+from orientaisapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.response import ResponseSchema, StreamResponse, SuccessResponse

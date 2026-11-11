@@ -1,7 +1,7 @@
 from typing import Annotated
 
-from Orientaisapi import APIRouter, Depends, Path, Security
-from Orientaisapi.responses import JSONResponse
+from orientaisapi import APIRouter, Depends, Path, Security
+from orientaisapi.responses import JSONResponse
 from redis.asyncio.client import Redis
 
 from app.common.response import ResponseSchema, SuccessResponse

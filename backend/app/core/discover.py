@@ -14,7 +14,7 @@ import importlib
 import re
 from pathlib import Path
 
-from Orientaisapi import APIRouter, Orientaisapi
+from orientaisapi import APIRouter, Orientaisapi
 
 from app.core.logger import logger
 

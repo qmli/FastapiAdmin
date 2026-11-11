@@ -278,14 +278,6 @@ const BUILTIN_SOLAR_RULES: SolarRule[] = [
     scrollText: "🎃 Halloween～夜间发布记得多留一道检查。",
   },
   {
-    name: "双十一",
-    month: 11,
-    day: 11,
-    image: hb,
-    count: 4,
-    scrollText: "🛒 双十一购物愉快～理性消费，库存与订单接口要顶住峰值哦。",
-  },
-  {
     name: "国家宪法日",
     month: 12,
     day: 4,

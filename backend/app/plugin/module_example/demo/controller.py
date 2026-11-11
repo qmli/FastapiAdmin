@@ -1,8 +1,8 @@
 import urllib.parse
 from typing import Annotated
 
-from Orientaisapi import APIRouter, Body, Depends, File, Path, Query, Security, UploadFile, status
-from Orientaisapi.responses import JSONResponse, StreamingResponse
+from orientaisapi import APIRouter, Body, Depends, File, Path, Query, Security, UploadFile, status
+from orientaisapi.responses import JSONResponse, StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.response import ResponseSchema, StreamResponse, SuccessResponse

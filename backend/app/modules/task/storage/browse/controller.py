@@ -1,8 +1,8 @@
 import os
 from typing import Annotated
 
-from Orientaisapi import APIRouter, BackgroundTasks, Body, Depends, File, Form, Query, Security, UploadFile
-from Orientaisapi.responses import JSONResponse
+from orientaisapi import APIRouter, BackgroundTasks, Body, Depends, File, Form, Query, Security, UploadFile
+from orientaisapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.response import ResponseSchema, SuccessResponse, UploadFileResponse

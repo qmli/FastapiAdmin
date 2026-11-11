@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from Orientaisapi import UploadFile
+from orientaisapi import UploadFile
 
 from app.config.setting import settings
 from app.core.base_schema import DownloadFileSchema, UploadResponseSchema

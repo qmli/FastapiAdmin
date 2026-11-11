@@ -6,7 +6,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, NewType
 
 import ua_parser
-from Orientaisapi import Request
+from orientaisapi import Request
 from redis.asyncio.client import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 

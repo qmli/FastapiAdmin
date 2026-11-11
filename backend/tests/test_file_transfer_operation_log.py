@@ -3,8 +3,8 @@
 from collections.abc import AsyncIterator
 from typing import Annotated
 
-from Orientaisapi import APIRouter, BackgroundTasks, Orientaisapi, File, UploadFile
-from Orientaisapi.testclient import TestClient
+from orientaisapi import APIRouter, BackgroundTasks, Orientaisapi, File, UploadFile
+from orientaisapi.testclient import TestClient
 
 from app.common.response import StreamResponse
 from app.core.router_class import OperationLogRoute

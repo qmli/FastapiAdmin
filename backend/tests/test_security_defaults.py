@@ -15,8 +15,8 @@ from types import SimpleNamespace
 
 import pytest
 from apscheduler.triggers.date import DateTrigger
-from Orientaisapi import Orientaisapi
-from Orientaisapi.testclient import TestClient
+from orientaisapi import Orientaisapi
+from orientaisapi.testclient import TestClient
 
 from app.common.enums import RET, EnvironmentEnum
 from app.config.setting import Settings, settings

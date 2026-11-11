@@ -2,7 +2,7 @@
   CP 基座构建：按后台列表页组织。
   构建配置可新建。构建记录只保留已完成结果，没有进度，状态为未发布或已发布。
   发布时填写产品备注，备注给使用该安装包的用户查看。操作可下载安装包。
-  目录和记录目前是界面预览数据。
+  目录和记录目前是界面预览数据。分支从预览目录动态加载，下拉使用虚拟列表，可搜索。
 -->
 <template>
   <div class="fa-full-height">
@@ -112,7 +112,24 @@
         :show-reset="false"
         :show-submit="false"
         class="crud-dialog-art-form"
-      />
+      >
+        <template #branch>
+          <ElSelectV2
+            v-model="formData.branch"
+            class="branch-select"
+            filterable
+            remote
+            remote-show-suffix
+            clearable
+            :options="branchOptions"
+            :loading="branchLoading"
+            :debounce="200"
+            :remote-method="searchBranches"
+            placeholder="搜索分支，如 dev-rs1.122"
+            no-data-text="没有匹配的分支"
+          />
+        </template>
+      </FaForm>
     </FaDialog>
 
     <BuildLaunchDialog v-model="buildVisible" :config="buildTarget" @confirm="confirmBuild" />
@@ -263,6 +280,70 @@ const formRenderKey = ref(0);
 const configFormRef = ref<FaFormExpose>();
 const formData = ref<ConfigForm>(emptyForm());
 const { dialogVisible, openDialog, closeDialog } = useCrudDialog();
+
+interface BranchOption {
+  label: string;
+  value: string;
+}
+
+const branchCatalog = buildBranchCatalog();
+const branchOptions = ref<BranchOption[]>([]);
+const branchLoading = ref(false);
+let branchRequest = 0;
+
+function buildBranchCatalog(): BranchOption[] {
+  const pinned = ["master", "main", "develop", "release", "dev-rs1.122"];
+  const names = new Set<string>(pinned);
+  for (let series = 1; series <= 4; series += 1) {
+    for (let rev = 80; rev <= 140; rev += 1) {
+      names.add(`dev-rs${series}.${rev}`);
+    }
+  }
+  for (const topic of [
+    "login",
+    "build",
+    "package",
+    "updater",
+    "license",
+    "menu",
+    "i18n",
+    "theme",
+    "installer",
+  ]) {
+    names.add(`feature/${topic}`);
+    names.add(`hotfix/${topic}`);
+  }
+  const rest = [...names]
+    .filter((name) => !pinned.includes(name))
+    .sort((a, b) => a.localeCompare(b, "en"));
+  return [...pinned, ...rest].map((name) => ({ label: name, value: name }));
+}
+
+function searchBranches(query: string) {
+  const token = ++branchRequest;
+  branchLoading.value = true;
+  const keyword = query.trim().toLowerCase();
+  window.setTimeout(() => {
+    if (token !== branchRequest) return;
+    const matched = keyword
+      ? branchCatalog.filter((item) => item.value.toLowerCase().includes(keyword))
+      : branchCatalog;
+    const current = String(formData.value.branch ?? "").trim();
+    if (!keyword && current && !matched.some((item) => item.value === current)) {
+      branchOptions.value = [{ label: current, value: current }, ...matched];
+    } else {
+      branchOptions.value = matched;
+    }
+    branchLoading.value = false;
+  }, 120);
+}
+
+function resetBranchOptions(current = "") {
+  branchRequest += 1;
+  branchLoading.value = false;
+  const name = current.trim();
+  branchOptions.value = name ? [{ label: name, value: name }] : [];
+}
 
 const configs = ref<BuildConfig[]>([
   {
@@ -421,9 +502,7 @@ const configFormItems = computed<FormItem[]>(() => [
   {
     key: "branch",
     label: "分支",
-    type: "input",
     span: 12,
-    props: { placeholder: "如 dev-rs1.122", clearable: true },
   },
 ]);
 
@@ -432,7 +511,7 @@ const rules = {
   sourceDir: [{ required: true, message: "请填写源码目录", trigger: "blur" }],
   installTarget: [{ required: true, message: "请选择安装类型", trigger: "change" }],
   channel: [{ required: true, message: "请选择发布渠道", trigger: "change" }],
-  branch: [{ required: true, message: "请填写分支", trigger: "blur" }],
+  branch: [{ required: true, message: "请选择分支", trigger: "change" }],
   channelCustom: [
     {
       validator: (_rule: unknown, value: string, callback: (error?: Error) => void) => {
@@ -705,6 +784,7 @@ async function refreshRecords() {
 function openCreate() {
   editingId.value = undefined;
   formData.value = emptyForm();
+  resetBranchOptions();
   formRenderKey.value += 1;
   openDialog("create", "新建配置");
 }
@@ -720,6 +800,7 @@ function openEdit(row: BuildConfig) {
     channelCustom: row.channelCustom,
     branch: row.branch,
   };
+  resetBranchOptions(row.branch);
   formRenderKey.value += 1;
   openDialog("update", "编辑配置");
 }
@@ -741,7 +822,7 @@ async function submitConfig() {
     remark: formData.value.remark.trim(),
     sourceDir: formData.value.sourceDir.trim(),
     channelCustom: formData.value.channel === "custom" ? formData.value.channelCustom.trim() : "",
-    branch: formData.value.branch.trim(),
+    branch: String(formData.value.branch ?? "").trim(),
   };
 
   if (editingId.value == null) {
@@ -908,5 +989,9 @@ async function removeConfig(row: BuildConfig) {
 
 .publish-summary {
   padding: 16px 16px 0;
+}
+
+.branch-select {
+  width: 100%;
 }
 </style>

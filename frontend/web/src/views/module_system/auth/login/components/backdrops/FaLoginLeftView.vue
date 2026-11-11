@@ -120,11 +120,11 @@ const siteTitle = computed(
   () => configStore.configData.sys_name?.config_value?.trim() || AppConfig.systemInfo.name
 );
 
-const DEFAULT_APP_VERSION = "3.0.0";
+const DEFAULT_APP_VERSION = "0.0.1";
 const displayVersion = computed(() => {
   const raw = configStore.configData.version?.config_value?.trim();
-  const ver = raw || DEFAULT_APP_VERSION;
-  return ver.startsWith("v") || ver.startsWith("V") ? ver : `v${ver}`;
+  const ver = (raw || DEFAULT_APP_VERSION).replace(/^[vV]/, "");
+  return `V${ver}`;
 });
 </script>
 

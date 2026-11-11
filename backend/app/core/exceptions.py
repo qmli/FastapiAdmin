@@ -1,8 +1,8 @@
 from functools import wraps
 from typing import Any
 
-from Orientaisapi import Orientaisapi, Request, status
-from Orientaisapi.exceptions import RequestValidationError, ResponseValidationError
+from orientaisapi import Orientaisapi, Request, status
+from orientaisapi.exceptions import RequestValidationError, ResponseValidationError
 from sqlalchemy.exc import DisconnectionError, IntegrityError, InterfaceError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse

@@ -1,8 +1,8 @@
 from pathlib import Path
 from typing import Annotated, Literal
 
-from Orientaisapi import APIRouter, BackgroundTasks, Body, File, Form, Query, Request, Security, UploadFile
-from Orientaisapi.responses import FileResponse, JSONResponse
+from orientaisapi import APIRouter, BackgroundTasks, Body, File, Form, Query, Request, Security, UploadFile
+from orientaisapi.responses import FileResponse, JSONResponse
 
 from app.common.response import ResponseSchema, SuccessResponse, UploadFileResponse
 from app.core.base_schema import AuthSchema, UploadResponseSchema

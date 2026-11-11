@@ -5,8 +5,8 @@ import urllib.parse
 from collections.abc import Callable, Coroutine
 from typing import Any, TypedDict
 
-from Orientaisapi import Request, Response
-from Orientaisapi.routing import APIRoute
+from orientaisapi import Request, Response
+from orientaisapi.routing import APIRoute
 from starlette.background import BackgroundTask, BackgroundTasks
 
 from app.config.setting import settings

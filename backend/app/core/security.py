@@ -1,9 +1,9 @@
 from datetime import datetime
 
 import jwt
-from Orientaisapi import Form, Request
-from Orientaisapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
-from Orientaisapi.security.utils import get_authorization_scheme_param
+from orientaisapi import Form, Request
+from orientaisapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from orientaisapi.security.utils import get_authorization_scheme_param
 
 from app.common.enums import RET
 from app.config.setting import settings

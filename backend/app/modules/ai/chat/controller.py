@@ -2,8 +2,8 @@ import asyncio
 import json
 from typing import Annotated, Any
 
-from Orientaisapi import APIRouter, Body, Depends, Path, Query, Security, WebSocket, WebSocketDisconnect, status
-from Orientaisapi.responses import JSONResponse
+from orientaisapi import APIRouter, Body, Depends, Path, Query, Security, WebSocket, WebSocketDisconnect, status
+from orientaisapi.responses import JSONResponse
 from redis.asyncio import Redis
 
 from app.common.response import ResponseSchema, SuccessResponse

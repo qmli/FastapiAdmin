@@ -5,7 +5,7 @@ import json
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from Orientaisapi.testclient import TestClient
+from orientaisapi.testclient import TestClient
 from sqlalchemy import select
 
 from app.common.enums import RedisInitKeyConfig

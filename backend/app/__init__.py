@@ -3,11 +3,11 @@
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from Orientaisapi import Orientaisapi, HTTPException
-from Orientaisapi.concurrency import asynccontextmanager
-from Orientaisapi.openapi.docs import get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
-from Orientaisapi.responses import FileResponse, HTMLResponse
-from Orientaisapi.staticfiles import StaticFiles
+from orientaisapi import Orientaisapi, HTTPException
+from orientaisapi.concurrency import asynccontextmanager
+from orientaisapi.openapi.docs import get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
+from orientaisapi.responses import FileResponse, HTMLResponse
+from orientaisapi.staticfiles import StaticFiles
 
 from .config import path_conf
 from .config.setting import settings

@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 import aiofiles
-from Orientaisapi import UploadFile
+from orientaisapi import UploadFile
 
 from app.config.setting import settings
 from app.core.exceptions import CustomException

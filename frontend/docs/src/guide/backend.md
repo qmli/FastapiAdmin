@@ -114,8 +114,8 @@ python main.py upgrade --env=dev
 ### 控制器示例
 
 ```python
-from Orientaisapi import APIRouter, Depends, Path
-from Orientaisapi.responses import JSONResponse
+from orientaisapi import APIRouter, Depends, Path
+from orientaisapi.responses import JSONResponse
 
 from app.common.response import SuccessResponse
 from app.core.router_class import OperationLogRoute

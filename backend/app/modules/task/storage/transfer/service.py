@@ -4,7 +4,7 @@ import tempfile
 from datetime import UTC, datetime
 
 import aiofiles
-from Orientaisapi import UploadFile
+from orientaisapi import UploadFile
 from sqlalchemy import event, select
 from sqlalchemy.ext.asyncio import AsyncSession
 

@@ -3,9 +3,9 @@ import json
 from collections.abc import AsyncGenerator
 from typing import Annotated, cast
 
-from Orientaisapi import APIRouter, Body, Depends, File, Form, Path, Query, Request, Security, UploadFile
-from Orientaisapi.responses import JSONResponse
-from Orientaisapi.sse import EventSourceResponse, ServerSentEvent
+from orientaisapi import APIRouter, Body, Depends, File, Form, Path, Query, Request, Security, UploadFile
+from orientaisapi.responses import JSONResponse
+from orientaisapi.sse import EventSourceResponse, ServerSentEvent
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.response import ResponseSchema, SuccessResponse

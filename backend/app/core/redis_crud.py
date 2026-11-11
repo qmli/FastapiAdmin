@@ -1,6 +1,6 @@
 from typing import Any
 
-from Orientaisapi import Orientaisapi
+from orientaisapi import Orientaisapi
 from redis import exceptions  # noqa: F401  # lqm rm 下方连接代码已注释，保留导入，不是删除
 from redis.asyncio import Redis
 
