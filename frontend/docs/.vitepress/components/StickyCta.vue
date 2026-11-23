@@ -73,7 +73,7 @@ const t = computed(() => isEn.value
     }
 )
 
-const primaryHref = computed(() => isEn.value ? '/en/guide/start' : '/guide/start')
+const primaryHref = '/guide/start'
 const secondaryHref = 'https://service.OrientaisapiAdmin.com/web'
 
 /**

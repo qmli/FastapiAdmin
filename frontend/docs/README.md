@@ -17,7 +17,7 @@ frontend/docs/
 │   │   ├── index.ts         # 主题入口
 │   │   ├── setup.ts         # 主题增强逻辑
 │   │   └── styles/          # 样式（tokens / base / dark / print 等）
-│   └── config.mts           # 主配置文件（导航、侧边栏、多语言）
+│   └── config.mts           # 主配置文件（导航、侧边栏）
 ├── src/                     # 文档源文件
 │   ├── guide/               # 指南
 │   │   ├── overview.md      # 项目概述
@@ -31,7 +31,6 @@ frontend/docs/
 │   ├── about/               # 关于
 │   │   └── about.md         # 关于我们
 │   ├── data/                # 文档用数据（changelog.ts）
-│   ├── en/                  # 英文文档（结构同中文）
 │   ├── public/              # 静态资源（logo、showcase 截图等）
 │   ├── 404.md               # 404 页面
 │   ├── env.d.ts             # 环境类型声明
@@ -58,6 +57,5 @@ pnpm run build        # 构建文档工程
 ## 文档编写规范
 
 - 文档使用 Markdown 编写，放在 `src/guide/` 或 `src/about/` 对应目录下
-- 英文文档放在 `src/en/` 下，结构与中文一致
 - 图片等静态资源放在 `src/public/` 下
 - 修改导航/侧边栏需编辑 `.vitepress/config.mts`

@@ -8,7 +8,7 @@ import { useRoute } from 'vitepress'
 
 /** 仅在 guide/ 路径下启用图片缩放(首页用不上,避免 ~60KB 浪费) */
 function isGuidePath(path: string): boolean {
-  return path.includes('/guide/') || path.startsWith('/en/guide/')
+  return path.includes('/guide/')
 }
 
 /** 移除 VitePress 默认注入的 Inter Web 字体 preload(我们用 system-ui 优先) */

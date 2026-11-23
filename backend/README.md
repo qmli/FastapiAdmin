@@ -127,9 +127,3 @@ uv run ruff check --watch
 - `model_dump(mode='python')` 供 ORM 使用原生类型；JSON / Redis 使用 `model_dump(mode='json')`
 - 统一 HTTP 响应见 `app/common/response.py` 中的 **`jsonable_encoder`**
 - 写入 Redis 时请使用 **`model_dump(mode='json')`** 再序列化
-
-## 相关链接
-
-- **Orientaisapi 官方文档**: [https://Orientaisapi.tiangolo.com/](https://Orientaisapi.tiangolo.com/)
-- **SQLAlchemy 文档**: [https://docs.sqlalchemy.org/](https://docs.sqlalchemy.org/)
-- **Pydantic 文档**: [https://pydantic-docs.helpmanual.io/](https://pydantic-docs.helpmanual.io/)

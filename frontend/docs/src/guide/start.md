@@ -28,7 +28,7 @@ description: "15-30 分钟跑通一个可演示的 MVP:环境准备、代码拉�
 ```bash
 git clone https://github.com/OrientaisapiAdmin/OrientaisapiAdmin.git
 # 或使用 Gitee
-git clone https://gitee.com/OrientaisapiAdmin/OrientaisapiAdmin.git
+git clone https://gitlab.i-soft.com.cn/toolchain/orientaisapiadmin.git
 ```
 
 ## 后端启动

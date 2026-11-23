@@ -105,42 +105,7 @@ const zhColumns: LinkColumn[] = [
   },
 ]
 
-const enColumns: LinkColumn[] = [
-  {
-    title: 'Get Started',
-    links: [
-      { name: 'Why OrientaisapiAdmin?', href: '/en/guide/why' },
-      { name: 'Overview', href: '/en/guide/overview' },
-      { name: 'Quick Start', href: '/en/guide/start' },
-      { name: 'Frontend', href: '/en/guide/frontend' },
-      { name: 'Backend', href: '/en/guide/backend' },
-    ],
-  },
-  {
-    title: 'Ecosystem',
-    links: [
-      { name: 'API Docs', href: '/en/guide/api-docs' },
-      { name: 'User Manual', href: '/en/guide/operation' },
-      { name: 'Examples', href: '/en/guide/examples' },
-      { name: 'Changelog', href: '/en/guide/changelog' },
-    ],
-  },
-  {
-    title: 'More',
-    links: [
-      { name: 'Guidelines', href: '/en/guide/guidelines' },
-      { name: 'Deployment', href: '/en/guide/deployment' },
-      { name: 'Custom Dev', href: '/en/guide/custom-development' },
-      { name: 'About', href: '/en/about/about' },
-    ],
-  },
-]
-
-const description = computed(() =>
-  isEn.value
-    ? 'Enterprise-grade admin platform built with Orientaisapi + Vue3 + TypeScript. AI-powered full-stack development that fits your team’s workflow.'
-    : '基于 Orientaisapi + Vue3 + TypeScript 构建的企业级中后台解决方案，AI 驱动的全栈开发平台。'
-)
+const description = '基于 Orientaisapi + Vue3 + TypeScript 构建的企业级中后台解决方案，AI 驱动的全栈开发平台。'
 
 const t = computed(() => isEn.value
     ? {
@@ -155,7 +120,7 @@ const t = computed(() => isEn.value
       }
 )
 
-const linkColumns = computed(() => isEn.value ? enColumns : zhColumns)
+const linkColumns = zhColumns
 </script>
 
 <style scoped>

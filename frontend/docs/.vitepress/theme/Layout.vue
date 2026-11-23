@@ -22,7 +22,7 @@ const footerMode = computed<FooterMode | null>(() => {
   // VitePress route.path 实际带 .html 后缀(与 link 里的相对路径不同)
   // 兼容处理:用 endsWith + 根路径白名单
   const p = route.path
-  if (p === '/' || p === '/en/' || p === '/en' || p === '/en/index.html') return 'full'
+  if (p === '/') return 'full'
   if (p.endsWith('/about/about.html')) return 'minimal'
   return null
 })
