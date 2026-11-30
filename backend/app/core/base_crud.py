@@ -35,9 +35,12 @@ _OPERATOR_MAP: dict[str, str] = {
 class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
     """事务边界在 HTTP 层（db_getter 有 session.begin()），CRUD 只 flush 不 commit。
 
-    CRUD 层只自动填充 created_id/updated_id，不按这些字段过滤数据。
-    数据权限由 Service 层负责 —— Service 层忘记过滤 = 越权风险。
+    CRUD 层自动填充 created_id/updated_id。默认还会按角色数据权限过滤查询。
+    全员共用、只靠按钮权限控制的数据把 data_scope_filter 设为 False。
     """
+
+    # 为 False 时，查询不再追加 created_id / 部门范围条件。
+    data_scope_filter: bool = True
 
     def __init__(self, model: type[ModelType], auth: AuthSchema, db: AsyncSession) -> None:
         self.model = model
@@ -332,11 +335,12 @@ class CRUDBase[ModelType: ModelMixin, CreateSchemaType, UpdateSchemaType]:
         if hasattr(self.model, "is_deleted") and not include_deleted:
             conditions.append(getattr(self.model, "is_deleted") == false())
 
-        from app.core.permission import Permission
+        if self.data_scope_filter:
+            from app.core.permission import Permission
 
-        permission_condition = await Permission(self.model, self.auth, self.db)._permission_condition()
-        if permission_condition is not None:
-            conditions.append(permission_condition)
+            permission_condition = await Permission(self.model, self.auth, self.db)._permission_condition()
+            if permission_condition is not None:
+                conditions.append(permission_condition)
 
         for key, value in kwargs.items():
             if value is None or value == "":

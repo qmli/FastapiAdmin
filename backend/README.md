@@ -61,8 +61,6 @@ modules/<模块>/<子域>/
 └── param.py         # 参数模型 - 请求参数
 ```
 
-分包理念（按业务竖切 vs 按技术层次分包）详见 [项目概述](https://service.OrientaisapiAdmin.com/guide/overview)。
-
 ## 快速开始
 
 ### 环境要求

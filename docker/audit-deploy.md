@@ -376,7 +376,7 @@ compose 侧：
    ```bash
    mkdir -p backups
    docker compose exec -T mysql sh -c 'exec mysqldump --single-transaction --routines --triggers -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' | gzip > "backups/db-$(date +%F-%H%M%S).sql.gz"
-   tar -czf "backups/nginx-$(date +%F-%H%M%S).tgz" docker/nginx/web/dist docker/nginx/app docker/nginx/docs
+   tar -czf "backups/nginx-$(date +%F-%H%M%S).tgz" docker/nginx/web/dist docker/nginx/app
    cp docker/.env "backups/env-$(date +%F-%H%M%S)"
    ```
 2. **镜像版本化**：构建后 `docker tag backend:3.0.0 "backend:$(date +%Y%m%d-%H%M%S)"`，并把当前在跑的 tag 固定为 `backend:prev`（`deploy-artifacts.sh` 的 `_rollback_image` 已实现）。
@@ -495,8 +495,7 @@ compose 侧：
 | `:63` `NGINX_SERVER_NAME` 变量（默认 `service.OrientaisapiAdmin.com`） | `nginx.conf` 与 compose 中都不存在该变量（grep 无命中），域名在 `nginx.conf:75,83` 硬编码 | ⚠️ 换域名时按文档改 `.env` 无效 |
 | `:87` "停止旧容器 → 更新代码 → 构建镜像" | `deploy.sh:5-6` 明确不再拉取代码 | ⚠️ |
 | `:219-221` "`./deploy.sh` 自动拉取最新代码" | 同上是错的 | ⚠️ 会造成"部署了但代码没更新"的误判 |
-| `:132-135` Swagger 在 `https://域名/docs`、健康检查在 `/health` | `/` 被 `nginx.conf:96-100` 指向 VitePress 官网；Swagger 实际在 `/api/v1/docs`；健康检查实际是 `/api/v1/monitor/health/check` | ⚠️ 验收地址全错 |
-| `:138` "docs 和 app 默认不参与部署，需取消注释启用" | `docker-compose.yaml:176-177` 与 `nginx.conf:110` 都是**启用**状态 | ⚠️ 与实际镜像挂载不一致 |
+| `:132-135` Swagger 在 `https://域名/docs`、健康检查在 `/health` | Swagger 实际在 `/api/v1/docs`；健康检查实际是 `/api/v1/monitor/health/check` | ⚠️ 验收地址全错 |
 | `:136` 默认账号 `admin/123456` | 需与种子数据核对（`backend/sql/sys_user.json`），属后端范围 | ℹ️ 生产必须改 |
 | `:211-215` 安全建议（改默认密码、限制端口） | 仅文档，compose 默认值未落实（H1） | ⚠️ 建议改成默认安全 |
 
@@ -629,7 +628,7 @@ docker compose exec -T mysql sh -c \
   'exec mysqldump --single-transaction --routines --triggers --default-character-set=utf8mb4 -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' \
   | gzip -1 > "$OUT/db-$STAMP.sql.gz"
 
-tar -czf "$OUT/nginx-$STAMP.tgz" nginx/web/dist nginx/app nginx/docs nginx/nginx.conf
+tar -czf "$OUT/nginx-$STAMP.tgz" nginx/web/dist nginx/app nginx/nginx.conf
 cp .env "$OUT/env-$STAMP"
 cp -a redis/data "$OUT/redis-$STAMP" 2>/dev/null || true
 
@@ -746,7 +745,7 @@ openssl rsa  -in nginx/ssl/server.key -pubout 2>/dev/null | openssl md5
 ls -l nginx/ssl/server.key .env
 
 # 入库情况（确认密钥未提交）
-git ls-files docker/ | grep -v -E '^docker/nginx/(web|docs|app)/'
+git ls-files docker/ | grep -v -E '^docker/nginx/(web|app)/'
 git ls-files backend/requirements/     # 空 → 依赖拆分未提交（B2 的成因之一）
 
 # CI

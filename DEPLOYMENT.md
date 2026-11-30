@@ -12,7 +12,6 @@
 | nginx | TLS 终止、静态站点、反向代理 `/api/v1` | 80 / 443 |
 | backend | Orientaisapi（uvicorn，1 worker，非 root 运行 uid=1000） | 仅 127.0.0.1:8001 |
 | mysql | MySQL 8.0，数据卷 `mysql_data` | 仅 127.0.0.1:3306 |
-| redis | Redis 7（会话/缓存/限流） | 仅 127.0.0.1:6379 |
 
 服务器布局（`/home/OrientaisapiAdmin`）：
 
@@ -28,7 +27,7 @@ docker/                     # 唯一部署目录，不含业务源码
 │   ├── cache-headers.inc   # 静态资源长缓存片段
 │   ├── acme/               # ACME http-01 校验目录
 │   ├── ssl/                # 证书与私钥（600，不入库）
-│   └── {web,docs}/dist     # 静态成品（由本地构建后上传）
+│   └── web/dist            # 静态成品（由本地构建后上传）
 └── mysql/ redis/           # 初始化 SQL 与 redis.conf
 backups/                    # 部署前自动备份（每类保留 5 份）
 ```

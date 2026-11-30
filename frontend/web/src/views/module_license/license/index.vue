@@ -77,14 +77,14 @@
           </template>
           <template #file_name="{ row }">
             <ElLink
-              v-if="row?.file_path || row?.origin_name || row?.file_name"
+              v-if="hasLicenseFile(row) && hasAuth(`${PERM}:download`)"
               type="primary"
               :underline="false"
               @click="downloadLicense(row as LicenseTable)"
             >
-              {{ row?.origin_name || row?.file_name }}
+              {{ licenseFileLabel(row) }}
             </ElLink>
-            <span v-else>未创建</span>
+            <span v-else>{{ hasLicenseFile(row) ? licenseFileLabel(row) : "未创建" }}</span>
           </template>
         </FaDescriptions>
       </template>
@@ -159,6 +159,7 @@
 import { saveAs } from "file-saver";
 import { renderTableOperationCell, resolveStatusColumns, type TableOperationAction } from "@utils";
 import { Auth } from "@/utils/auth";
+import { useAuth } from "@/hooks/core/useAuth";
 import type { AuditSearchFormParams } from "@/components/forms/fa-search-bar/auditSearchFormItems";
 import type { FormItem } from "@/components/forms/fa-form/index.vue";
 import LicenseAPI, {
@@ -175,6 +176,20 @@ defineOptions({
 });
 
 const PERM = "module_license:license";
+const { hasAuth } = useAuth();
+
+function textOf(value: unknown) {
+  return typeof value === "string" ? value : "";
+}
+
+function hasLicenseFile(row?: Record<string, unknown> | LicenseTable | null) {
+  if (!row) return false;
+  return Boolean(textOf(row.file_path) || textOf(row.origin_name) || textOf(row.file_name));
+}
+
+function licenseFileLabel(row?: Record<string, unknown> | LicenseTable | null) {
+  return textOf(row?.origin_name) || textOf(row?.file_name);
+}
 
 const STATUS_OPTIONS = [
   { label: "正常", value: 0 },
@@ -708,6 +723,7 @@ async function readDownloadError(res: Response): Promise<string> {
 
 /** 下载这条记录上已上传的许可证文件，保存名用原始文件名。 */
 async function downloadLicense(row: LicenseTable) {
+  if (!hasAuth(`${PERM}:download`)) return;
   if (!row.id) return;
   if (!row.file_path && !row.origin_name && !row.file_name) {
     ElMessage.warning("暂无许可证文件");

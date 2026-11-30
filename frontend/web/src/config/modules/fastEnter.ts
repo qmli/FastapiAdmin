@@ -2,7 +2,6 @@
  * 快速入口配置
  * 包含：应用列表、快速链接等配置
  */
-import { WEB_LINKS } from "@utils";
 import type { FastEnterConfig } from "@/types/config";
 
 const fastEnterConfig: FastEnterConfig = {
@@ -29,30 +28,12 @@ const fastEnterConfig: FastEnterConfig = {
       routeName: "Role",
     },
     {
-      name: "官方文档",
-      description: "使用指南与开发文档",
-      icon: "ri:book-open-line",
-      iconColor: "#ffb100",
-      enabled: true,
-      order: 3,
-      link: WEB_LINKS.DOCS,
-    },
-    {
-      name: "技术支持",
-      description: "技术支持与问题反馈",
-      icon: "ri:user-location-line",
-      iconColor: "#ff6b6b",
-      enabled: true,
-      order: 4,
-      link: WEB_LINKS.COMMUNITY,
-    },
-    {
       name: "更新日志",
       description: "版本更新与变更记录",
       icon: "ri:gamepad-line",
       iconColor: "#38C0FC",
       enabled: true,
-      order: 5,
+      order: 3,
       routeName: "FastlinkChangeLog",
     },
     {
@@ -61,7 +42,7 @@ const fastEnterConfig: FastEnterConfig = {
       icon: "ri:book-2-line",
       iconColor: "#009688",
       enabled: true,
-      order: 6,
+      order: 4,
       routeName: "FastlinkTutorial",
     },
   ],

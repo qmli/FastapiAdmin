@@ -30,7 +30,7 @@
               @refresh="refreshConfigs"
             >
               <template #left>
-                <ElButton type="primary" @click="openCreate">
+                <ElButton v-hasPerm="PERM.create" type="primary" @click="openCreate">
                   <ElIcon><Plus /></ElIcon>
                   新建配置
                 </ElButton>
@@ -177,6 +177,7 @@
 
 <script setup lang="ts">
 import { renderTableOperationCell, resolveStatusColumns, type TableOperationAction } from "@utils";
+import PluginBuildAPI from "@/api/module_tool/pluginBuild";
 import { Plus } from "@element-plus/icons-vue";
 import type { FormItem } from "@/components/forms/fa-form/index.vue";
 import type { SearchFormItem } from "@/components/forms/fa-search-bar/index.vue";
@@ -203,6 +204,25 @@ import {
 } from "@/views/module_plugin_build/pluginBuild";
 
 defineOptions({ name: "PluginBuild" });
+
+const PERM = {
+  create: "module_plugin:plugin_build:create",
+  update: "module_plugin:plugin_build:update",
+  delete: "module_plugin:plugin_build:delete",
+  build: "module_plugin:plugin_build:build",
+  buildDelete: "module_plugin:plugin_build:build:delete",
+  download: "module_plugin:plugin_build:download",
+  publish: "module_plugin:plugin_build:publish",
+} as const;
+
+async function permitted(task: Promise<unknown>) {
+  try {
+    await task;
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 type BuildStatus = "success" | "failed" | "running" | "queued" | "none";
 type PublishStatus = "unpublished" | "published";
@@ -676,16 +696,17 @@ const recordColumns = computed(() => visibleColumns(recordColumnChecks.value));
 
 function renderConfigOperation(row: BuildConfig) {
   const actions: TableOperationAction[] = [
-    { key: "edit", label: "编辑", artType: "edit", run: () => openEdit(row) },
+    { key: "edit", label: "编辑", artType: "edit", perm: PERM.update, run: () => openEdit(row) },
     {
       key: "build",
       label: "构建",
       artType: "more",
       icon: "ri:play-circle-line",
       iconColor: "var(--el-color-primary)",
+      perm: PERM.build,
       run: () => openBuild(row),
     },
-    { key: "delete", label: "删除", artType: "delete", run: () => removeConfig(row) },
+    { key: "delete", label: "删除", artType: "delete", perm: PERM.delete, run: () => removeConfig(row) },
   ];
   return renderTableOperationCell(actions, {
     wrapperClass: "inline-flex flex-nowrap items-center justify-center gap-1",
@@ -700,6 +721,7 @@ function renderRecordOperation(row: BuildRecord) {
       artType: "more",
       icon: "ri:download-2-line",
       iconColor: "var(--el-color-primary)",
+      perm: PERM.download,
       disabled: !row.artifact,
       run: () => downloadRecord(row),
     },
@@ -711,24 +733,33 @@ function renderRecordOperation(row: BuildRecord) {
       artType: "more",
       icon: "ri:send-plane-line",
       iconColor: "var(--el-color-primary)",
+      perm: PERM.publish,
       run: () => openPublish(row),
     });
   }
-  actions.push({ key: "delete", label: "删除", artType: "delete", run: () => removeRecord(row) });
+  actions.push({
+    key: "delete",
+    label: "删除",
+    artType: "delete",
+    perm: PERM.buildDelete,
+    run: () => removeRecord(row),
+  });
   return renderTableOperationCell(actions, {
     wrapperClass: "inline-flex flex-nowrap items-center justify-center gap-1",
   });
 }
 
-function downloadRecord(row: BuildRecord) {
+async function downloadRecord(row: BuildRecord) {
   if (!row.artifact) {
     ElMessage.warning("VSIX 尚未生成，不能下载");
     return;
   }
+  if (!(await permitted(PluginBuildAPI.download()))) return;
   ElMessage.info(`「${row.artifact}」将在接入构建服务后下载`);
 }
 
-function searchConfigs() {
+async function searchConfigs() {
+  if (!(await permitted(PluginBuildAPI.queryConfig()))) return;
   appliedConfigSearch.value = { ...configSearch.value };
   configPage.current = 1;
 }
@@ -739,7 +770,8 @@ function resetConfigSearch() {
   configPage.current = 1;
 }
 
-function searchRecords() {
+async function searchRecords() {
+  if (!(await permitted(PluginBuildAPI.queryConfig()))) return;
   appliedRecordSearch.value = { ...recordSearch.value };
   recordPage.current = 1;
 }
@@ -778,12 +810,24 @@ function clampPage(page: { current: number; size: number }, total: number) {
 
 async function refreshConfigs() {
   configLoading.value = true;
-  configLoading.value = false;
+  try {
+    await PluginBuildAPI.queryConfig();
+  } catch {
+    // 无查询权限时拦截器已提示
+  } finally {
+    configLoading.value = false;
+  }
 }
 
 async function refreshRecords() {
   recordLoading.value = true;
-  recordLoading.value = false;
+  try {
+    await PluginBuildAPI.queryConfig();
+  } catch {
+    // 无查询权限时拦截器已提示
+  } finally {
+    recordLoading.value = false;
+  }
 }
 
 function openCreate() {
@@ -833,6 +877,7 @@ async function submitConfig() {
   };
 
   if (editingId.value == null) {
+    if (!(await permitted(PluginBuildAPI.createConfig()))) return;
     nextId.value += 1;
     configs.value.unshift({
       ...payload,
@@ -842,6 +887,7 @@ async function submitConfig() {
     });
     ElMessage.success("配置已创建");
   } else {
+    if (!(await permitted(PluginBuildAPI.updateConfig()))) return;
     const target = configs.value.find((item) => item.id === editingId.value);
     if (target) Object.assign(target, payload);
     ElMessage.success("配置已保存");
@@ -873,9 +919,10 @@ function openBuild(row: BuildConfig) {
   buildVisible.value = true;
 }
 
-function confirmBuild(plan: PluginBuildPlan) {
+async function confirmBuild(plan: PluginBuildPlan) {
   const row = buildTarget.value;
   if (!row) return;
+  if (!(await permitted(PluginBuildAPI.build()))) return;
   const builtAt = nowLabel();
   const started = Date.now();
   row.lastStatus = "running";
@@ -931,6 +978,7 @@ async function submitPublish() {
   if (!form || !row || row.publishStatus === "published") return;
   const valid = await form.validate().catch(() => false);
   if (!valid) return;
+  if (!(await permitted(PluginBuildAPI.publish()))) return;
 
   row.publishStatus = "published";
   row.productRemark = publishForm.value.remark.trim();
@@ -954,6 +1002,7 @@ async function removeRecord(row: BuildRecord) {
   } catch {
     return;
   }
+  if (!(await permitted(PluginBuildAPI.deleteBuild()))) return;
   records.value = records.value.filter((item) => item.id !== row.id);
   if (publishTarget.value?.id === row.id) publishVisible.value = false;
   ElMessage.success("记录已删除");
@@ -969,6 +1018,7 @@ async function removeConfig(row: BuildConfig) {
   } catch {
     return;
   }
+  if (!(await permitted(PluginBuildAPI.deleteConfig()))) return;
   configs.value = configs.value.filter((item) => item.id !== row.id);
   ElMessage.success("配置已删除");
 }

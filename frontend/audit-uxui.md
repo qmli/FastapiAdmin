@@ -1,7 +1,7 @@
 # OrientaisapiAdmin 前端 UX/UI 审计报告（Web + 移动端）
 
 - 审计轮次：摸底审计第 1 轮（**只读，未修改任何仓库文件**，本报告为唯一新增文件）
-- 审计对象：`frontend/web`（Vue3 + Vite + TS + Element Plus 2.14.3 + Tailwind v4 + Pinia）、`frontend/app`（uni-app + wot-ui + UnoCSS presetWot）、`frontend/docs`（VitePress）
+- 审计对象：`frontend/web`（Vue3 + Vite + TS + Element Plus 2.14.3 + Tailwind v4 + Pinia）、`frontend/app`（uni-app + wot-ui + UnoCSS presetWot）
 - 需求基准：`REQUIREMENTS.md`
 - 审计方式：静态代码证据（grep / AST 级脚本统计 / 依赖包类型定义核对 / 后端模型注释交叉验证）
 - 未执行：未启动 dev server、未安装依赖、未截图、未上真机。所有需运行期或设备才能确认的项均归入第 8 节「需人工/真机验证清单」，**不计为缺陷**。
@@ -188,12 +188,6 @@
   - 间距硬编码（`<style>` 内 `padding/margin/gap: Npx`，共 231 处）：`8px`×61、`12px`×31、`16px`×28、`4px`×19、`6px`×18、`10px`×17。
 - **建议**：`@theme` 补 `--font-size-md:14px` 等实际在用档位；`rounded-6/8` 等封装为走 `--custom-radius` 的工具类；对 `text-[Npx]` 用 stylelint 自定义规则（`declaration-property-value-disallowed-list` 已有 stylelint 基建，`frontend/web/package.json` 的 `lint:stylelint`）拦截新增。
 
-#### P2-12 文档站 zh/en 术语与正文范围不对齐
-
-- **现象**：VitePress 侧边栏同一份文档，中文标签为「**移动端开发指南**」，英文为「**Miniprogram Development Guide**」（`frontend/docs/.vitepress/config.mts` 的 `zhGuideSidebar` / `enGuideSidebar`）；正文页标题同样中英不等（`frontend/docs/src/guide/miniprogram.md:4` = 「OrientaisApp 移动端开发指南」 vs `frontend/docs/src/en/guide/miniprogram.md:4` = 「Miniprogram Development Guide」），而正文同时覆盖 **H5 / 微信·支付宝小程序 / iOS·Android**。英文标签把 App 端排除了。
-- **正向事实**：docs 中英文件数 1:1（`guide/` 与 `en/guide/` 均为 9 个 .md），无缺页。
-- **建议**：英文标签改为 "Mobile Development Guide"，与 App 端 `README` 中 "mobile application" 的用词对齐。
-
 ### 2.3 P3 — 低
 
 | ID | 现象 | 文件:行号 | 建议 |
@@ -321,13 +315,12 @@
 
 ## 6. 设计令牌偏离统计
 
-### 6.1 令牌体系现状（三套并存）
+### 6.1 令牌体系现状（两套并存）
 
 | 端 | 令牌载体 | 说明 |
 |---|---|---|
 | Web | ① `src/styles/tailwind.css` 的 `@theme`（字号 5 档 + `--color-primary/g-100..900` 等映射到 `--fa-*`）；② 同文件 `:root` / `.dark` 的 `--fa-*`、`--default-*`、`--app-bg`（约 **45 个** CSS 变量）；③ `src/styles/core/_fa-tokens.scss`（SCSS 侧 6 个功能色，文件头注释明确声明「整个项目只有这一处定义 success/warning/danger/error/info 的 hex 值」）；④ `--custom-radius`（用户可调） | 设计意图清晰，但 `_fa-tokens.scss:4` 的「单一来源」约定**已被违反**（见 6.3） |
 | 移动端 | ① `presetWot({ baseTokens: true })`（`uno.config.ts:27-29`）产出的 `--wot-*`；② `theme.json`（uni 原生暗色）；③ `uni.scss`（uni 内置 SCSS 变量）；④ 本项目自建 `--drop-*`（`styles/theme.scss`）；⑤ `composables/types/theme.ts` 的 `primaryShades` | 四份主题色相关定义重复（P2-9） |
-| 文档站 | VitePress 默认主题，无共享令牌 | — |
 
 ### 6.2 硬编码色值统计
 
@@ -400,7 +393,6 @@
 | 命名空间 | Web 24 个顶层命名空间（`common`、`login`、`register`、`setting`、`menus`、`table`、`httpMsg`…）；移动端 17 个（`common`、`login`、`register`、`setting`、`tickets`、`notices`…） |
 | 移动端页面 i18n 覆盖率 | 14/14 页面（100%），模板内硬编码中文仅 1 文件 4 字符（微信隐私协议，合理） |
 | 移动端空态文案 | 10 个专用键，且区分 `empty` / `emptyWithFilter` |
-| 文档站 | zh/en 文件 1:1（各 9 篇） |
 
 ### 7.2 不一致清单
 
@@ -411,7 +403,6 @@
 | 同一实体「公告」 | 业务页「公告通知」/ 顶栏「通知」 | 「通知公告」 | 三选一 |
 | 状态词表 | 各页面各写一份（`user/role/position/notice` 共 73 处字面量） | 集中 `common.status.*`（14 个键） | Web 缺少集中词表 |
 | 错误提示语言 | 2 处硬编码中文（`utils/http/index.ts:273,277`），其余 `$t` | **全部硬编码中文**（`http/tools/enum.ts` + `http/adapters/alova.ts`，约 15 处） | 两端均有缺口，移动端更彻底 |
-| 文档站移动端术语 | 中文「移动端开发指南」 | 英文「Miniprogram Development Guide」（正文含 App/H5） | 不一致（P2-12） |
 
 ---
 

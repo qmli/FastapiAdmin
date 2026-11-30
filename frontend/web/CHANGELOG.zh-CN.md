@@ -637,10 +637,6 @@
 
 ---
 
-## 贡献指南
-
-如果你想为项目做出贡献，请查看 [CONTRIBUTING.md](./CONTRIBUTING.md)。
-
 ## 许可证
 
 [MIT License](./LICENSE)

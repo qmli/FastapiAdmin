@@ -22,8 +22,6 @@ export function printConsoleBanner(): void {
 \x1b[0m
 \x1b[33mGitHub: https://github.com/OrientaisapiAdmin/OrientaisapiAdmin
 \x1b[0m
-\x1b[31m技术支持（社区群）: https://service.OrientaisapiAdmin.com/about/，和开发者一起交流～ 群里有小伙伴实时答疑，遇到问题不用慌！
-\x1b[0m
 `;
 
   console.log(asciiArt);

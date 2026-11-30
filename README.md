@@ -39,8 +39,7 @@ cp docker/.env.example docker/.env    # 填写 MySQL / Redis 密码
 OrientaisapiAdmin/
 ├─ backend/              # 后端
 ├─ frontend/
-│   ├── web/             # Vue3 Web 前端
-│   └── docs/            # 文档网站
+│   └── web/             # Vue3 Web 前端
 ├─ docker/               # Docker Compose 一键部署
 ├─ deploy.sh             # 一键部署脚本
 └─ LICENSE
