@@ -146,8 +146,8 @@ class VersionManager {
 
   constructor() {
     // 提取当前页面第一个 <script type="module" src="..."> 的 src
-    const scripts = document.querySelectorAll<HTMLScriptElement>("script[type=module]");
-    this.currentScriptSrc = scripts.length > 0 ? scripts[0]!.src : "";
+    this.currentScriptSrc =
+      document.querySelector<HTMLScriptElement>("script[type=module][src]")?.src ?? "";
   }
 
   private normalizeVersion(version: string): string {
@@ -331,9 +331,14 @@ class VersionManager {
   startPolling(): void {
     if (!this.currentScriptSrc) return;
 
+    // BASE_URL 在配置里是 /web，没有结尾斜杠时直接拼接会变成 /webindex.html。
+    const base = new URL(import.meta.env.BASE_URL, window.location.href);
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
+    const entryUrl = new URL("index.html", base);
     const poll = async () => {
       try {
-        const resp = await fetch(`/?_t=${Date.now()}`, { cache: "no-store" });
+        entryUrl.searchParams.set("_t", Date.now().toString());
+        const resp = await fetch(entryUrl.href, { cache: "no-store" });
         if (!resp.ok) return;
         const html = await resp.text();
 
@@ -341,7 +346,7 @@ class VersionManager {
         const match = html.match(/<script[^>]+type="module"[^>]+src="([^"]+)"/);
         if (!match) return;
 
-        const remoteSrc = match[1]!;
+        const remoteSrc = new URL(match[1]!, resp.url).href;
         if (remoteSrc === this.currentScriptSrc) return;
 
         // 去重：同一 hash 不重复提示
@@ -385,7 +390,7 @@ let _versionManager: VersionManager | null = null;
 
 /** 启动版本轮询（检测已打开页面是否收到新部署） */
 export function startVersionPolling(): void {
-  if (!Auth.isLoggedIn()) return;
+  if (import.meta.env.DEV || !Auth.isLoggedIn()) return;
   if (!_versionManager) {
     _versionManager = new VersionManager();
   }

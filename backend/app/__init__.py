@@ -3,10 +3,10 @@
 from collections.abc import AsyncGenerator
 from typing import Any
 
-from orientaisapi import Orientaisapi, HTTPException
+from orientaisapi import Orientaisapi, HTTPException, Request
 from orientaisapi.concurrency import asynccontextmanager
 from orientaisapi.openapi.docs import get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
-from orientaisapi.responses import FileResponse, HTMLResponse
+from orientaisapi.responses import FileResponse, HTMLResponse, Response
 from orientaisapi.staticfiles import StaticFiles
 
 from .config import path_conf
@@ -124,6 +124,20 @@ def register_docs(app: Orientaisapi) -> None:
         )
 
 
+def register_legacy_version_probe(app: Orientaisapi) -> None:
+    """旧页面用 ``GET /?_t=`` 探测版本。
+
+    根路径没有页面。返回 204 让这次探测结束，不再走 404 异常日志。
+    没有 ``_t`` 的访问仍是 404。
+    """
+
+    @app.get("/", include_in_schema=False)
+    async def legacy_version_probe(request: Request) -> Response:
+        if "_t" not in request.query_params:
+            raise HTTPException(status_code=404)
+        return Response(status_code=204)
+
+
 def register_frontend(app: Orientaisapi) -> None:
     """把构建产物挂到 /web。
 
@@ -141,7 +155,8 @@ def register_frontend(app: Orientaisapi) -> None:
     @app.get(web, include_in_schema=False)
     @app.get(f"{web}/", include_in_schema=False)
     async def frontend_index() -> FileResponse:
-        return FileResponse(index_file)
+        # 入口文件名带构建 hash，index.html 不能长期缓存，否则刷新仍跑旧的版本轮询。
+        return FileResponse(index_file, headers={"Cache-Control": "no-cache"})
 
     @app.get(f"{web}/{{resource_path:path}}", include_in_schema=False)
     async def frontend_asset(resource_path: str) -> FileResponse:
@@ -173,4 +188,6 @@ def create_app() -> Orientaisapi:
     register_docs(app)
     # 注册前端
     register_frontend(app)
+    # 旧版本轮询的 GET /?_t=
+    register_legacy_version_probe(app)
     return app
